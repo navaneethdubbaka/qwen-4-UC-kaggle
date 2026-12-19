@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mosquito Bat Battle 🦟</title>
+<title>Mosquito Smash 🦟</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0a120d;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#eaf5ee;user-select:none;-webkit-user-select:none}
@@ -294,7 +294,7 @@ input[type=range]::-moz-range-thumb{
   <div class="screen show" id="scr-menu">
     <div class="menu-box">
       <div class="title-mos">🦟</div>
-      <h1 class="game-title">MOSQUITO<span>BAT BATTLE</span></h1>
+      <h1 class="game-title">MOSQUITO<span>SMASH</span></h1>
       <p class="tagline">2 PLAYERS · 1 KEYBOARD · ZERO MERCY</p>
       <div class="name-row">
         <input class="name-in p1in" id="name1" maxlength="12" placeholder="PLAYER 1" spellcheck="false" autocomplete="off">
@@ -756,7 +756,7 @@ function paintBG() {
   b.globalAlpha = 0.05; b.fillStyle = '#ffffff';
   b.font = '900 ' + Math.min(64, W / 14) + 'px Segoe UI, sans-serif';
   b.textAlign = 'center'; b.textBaseline = 'middle';
-  b.fillText('MOSQUITO BAT BATTLE', W / 2, H / 2);
+  b.fillText('MOSQUITO SMASH', W / 2, H / 2);
   b.restore();
   // vignette
   g = b.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
@@ -2864,7 +2864,7 @@ $('btn-share-link').addEventListener('click', () => {
   AudioSys.init();
   if (navigator.share) {
     navigator.share({
-      title: 'Mosquito Bat Battle 🦟',
+      title: 'Mosquito Smash 🦟',
       text: 'Join my mosquito hunt! Room ' + NET.roomId,
       url: inviteLink()
     }).catch(() => {});

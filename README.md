@@ -1,4 +1,4 @@
-# Mosquito Bat Battle 🦟 — Online Multiplayer Edition
+# Mosquito Smash 🦟 — Online Multiplayer Edition
 
 A standalone HTML5 canvas game (vanilla JS, no frameworks) upgraded from local
 2-player / 1-keyboard to **online multiplayer over invitation links**, powered by
@@ -79,7 +79,7 @@ vercel          # follow the prompts (or: vercel --prod)
 ```
 
 Your invite links will use the deployed origin, e.g.
-`https://mosquito-bat-battle.vercel.app/?room=K7QM2XPD`.
+`https://mosquito-smash.vercel.app/?room=K7QM2XPD`.
 Query-string routing works out of the box on Vercel static hosting — no rewrites needed.
 
 > Re-deploying while a match is live is fine: players' channels reconnect
