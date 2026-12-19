@@ -125,6 +125,118 @@ kbd{
 .help-card li b{color:#fff}
 .back-row{text-align:center;margin-top:20px}
 
+/* ---------- v2: names + difficulty ---------- */
+.name-row{display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.name-in{
+  background:rgba(12,26,19,.85);border:2px solid rgba(140,255,190,.2);border-radius:12px;
+  color:#fff;padding:10px 14px;font-family:inherit;font-size:14px;font-weight:800;
+  width:190px;text-align:center;outline:none;letter-spacing:1px;transition:border-color .15s;
+}
+.name-in.p1in{border-color:rgba(58,226,255,.45)}
+.name-in.p2in{border-color:rgba(255,159,67,.45)}
+.name-in:focus{border-color:#fff}
+.name-in.p1in:focus{box-shadow:0 0 14px rgba(58,226,255,.25)}
+.name-in.p2in:focus{box-shadow:0 0 14px rgba(255,159,67,.25)}
+.vs{font-weight:900;color:#8fc7a8;letter-spacing:3px;font-size:13px}
+.diff-row{margin-bottom:22px}
+.diff-row .mode-btn{min-width:150px;padding:10px 16px;font-size:14px}
+.vol-row{display:flex;align-items:center;gap:8px;background:rgba(12,26,19,.85);border:1px solid rgba(140,255,190,.18);border-radius:12px;padding:6px 14px}
+.vol-row label{font-size:14px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:110px;height:6px;border-radius:3px;
+  background:#1d4a33;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:#3ce08a;border:2px solid #0a120d;box-shadow:0 0 8px rgba(60,224,138,.5);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;background:#3ce08a;border:2px solid #0a120d;cursor:pointer;
+}
+
+/* ---------- v2: event banner ---------- */
+#event-banner{
+  position:absolute;top:96px;left:50%;z-index:15;pointer-events:none;
+  display:flex;align-items:center;gap:16px;
+  background:rgba(9,20,14,.9);border:1px solid rgba(255,215,94,.55);border-radius:18px;
+  padding:12px 30px;box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 26px rgba(255,215,94,.15);
+  opacity:0;transform:translateX(-50%) translateY(-34px) scale(.9);
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,1.4,.4,1);
+}
+#event-banner.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.eb-icon{font-size:36px;animation:hover 1.5s ease-in-out infinite}
+.eb-title{font-size:21px;font-weight:900;letter-spacing:2px;color:#ffd75e;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.eb-sub{font-size:12px;color:#cfe9da;letter-spacing:1px;margin-top:2px}
+
+/* ---------- v2: HUD combo + taunt buttons ---------- */
+.hud-combo{font-size:11px;min-height:14px;color:#ff9f43;letter-spacing:1px;font-weight:700}
+#btn-taunt1{border-color:rgba(58,226,255,.45)}
+#btn-taunt2{border-color:rgba(255,159,67,.45)}
+
+/* ---------- v2: leaderboard ---------- */
+.lb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 16px}
+@media(max-width:640px){.lb-grid{grid-template-columns:repeat(2,1fr)}}
+.lb-card{background:rgba(255,255,255,.05);border:1px solid rgba(140,255,190,.15);border-radius:14px;padding:14px 10px}
+.lb-v{font-size:28px;font-weight:900;color:#ffd75e;font-variant-numeric:tabular-nums}
+.lb-k{font-size:10.5px;letter-spacing:1.5px;color:#8fc7a8;font-weight:700;margin-top:4px}
+.lb-wins{display:flex;justify-content:center;gap:12px;margin-bottom:22px}
+.lb-w{background:rgba(255,255,255,.05);border-radius:14px;padding:10px 22px;min-width:100px;border:1px solid rgba(255,255,255,.1)}
+.lb-w.p1{border-color:rgba(58,226,255,.4)}
+.lb-w.p2{border-color:rgba(255,159,67,.4)}
+.lb-wv{font-size:26px;font-weight:900}
+.lb-w.p1 .lb-wv{color:#3ae2ff}.lb-w.p2 .lb-wv{color:#ff9f43}
+.lb-wk{font-size:10.5px;letter-spacing:1.5px;color:#8fc7a8;font-weight:700}
+
+/* ---------- v3: online multiplayer ---------- */
+.net-row{margin-bottom:16px}
+.net-row .mode-btn{min-width:200px}
+.lobby-title{font-size:30px;letter-spacing:4px;font-weight:900;margin:4px 0 12px}
+.sub2{color:#8fc7a8;font-size:13px;letter-spacing:2px;margin-bottom:16px}
+.sub2 b{color:#3ce08a;letter-spacing:4px}
+.room-box{
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  background:rgba(12,26,19,.85);border:1px solid rgba(140,255,190,.25);border-radius:14px;
+  padding:10px 18px;margin-bottom:8px;
+}
+.room-id-lbl{font-size:11px;letter-spacing:3px;color:#8fc7a8;font-weight:800}
+.room-id{font-size:26px;font-weight:900;letter-spacing:6px;color:#3ce08a;font-variant-numeric:tabular-nums}
+.lobby-link{font-size:11px;color:#8fc7a8;word-break:break-all;margin-bottom:16px;min-height:14px}
+.lobby-players{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:6px 0 14px;flex-wrap:wrap}
+.lp-card{
+  background:rgba(12,26,19,.85);border:2px solid rgba(255,255,255,.12);border-radius:16px;
+  padding:16px 20px;min-width:240px;text-align:center;
+}
+.lp-card.p1{border-color:rgba(58,226,255,.35)}
+.lp-card.p2{border-color:rgba(255,159,67,.35)}
+.lp-top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px}
+.lp-dot{width:10px;height:10px;border-radius:50%;background:#555;flex:none}
+.lp-dot.on{background:#3ce08a;box-shadow:0 0 8px rgba(60,224,138,.7)}
+.lp-dot.off{background:#ff5d5d;box-shadow:0 0 8px rgba(255,93,93,.6)}
+.lp-name{font-weight:900;letter-spacing:2px;font-size:16px}
+.lp-tag{font-size:9px;letter-spacing:2px;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:2px 6px;color:#8fc7a8;font-weight:800}
+.lp-ctrl{font-size:12px;color:#cfe9da;letter-spacing:1px;margin-bottom:6px;min-height:15px}
+.lp-rd{font-size:11px;letter-spacing:2px;font-weight:800;color:#86a896;min-height:14px}
+.lp-rd.yes{color:#3ce08a}
+.lp-pick{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.ctrl-opt{
+  font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:800;letter-spacing:1px;
+  padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.18);color:#cfe9da;transition:all .12s;
+}
+.ctrl-opt:hover{border-color:rgba(140,255,190,.5)}
+.ctrl-opt.sel{border-color:#3ce08a;background:rgba(24,74,48,.9);color:#fff}
+.lobby-status{font-size:12px;letter-spacing:1px;color:#8fc7a8;min-height:16px}
+.join-err{color:#ff8d8d;font-size:13px;min-height:18px;margin:10px 0;letter-spacing:.5px}
+#hud-net{font-size:10px;letter-spacing:1px;color:#8fd8ae;margin-top:2px;min-height:12px}
+#net-ov{
+  position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  background:rgba(5,11,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:24px;
+}
+#net-ov.show{display:flex}
+#net-ov .panel-box{padding:30px 44px;max-width:440px}
+#net-ov-icon{font-size:44px}
+#net-ov-txt{font-size:22px;font-weight:900;letter-spacing:3px;margin:8px 0 4px}
+
 @media(max-width:640px){
   .hud-score{font-size:24px}#hud-timer{font-size:24px}
   .hud-panel{min-width:100px;padding:6px 10px}
@@ -140,27 +252,41 @@ kbd{
   <div id="hud">
     <div class="hud-top">
       <div class="hud-panel p1">
-        <div class="hud-name">PLAYER 1</div>
+        <div class="hud-name" id="p1name">PLAYER 1</div>
         <div class="hud-score" id="s1">0</div>
         <div class="hud-sub">🦟 <span id="k1">0</span> hunted</div>
+        <div class="hud-combo" id="c1"></div>
         <div class="hud-buff" id="b1"></div>
       </div>
       <div class="hud-center">
         <div id="hud-mode">CLASSIC</div>
         <div id="hud-timer">2:00</div>
         <div id="hud-total">0 mosquitoes hunted</div>
+        <div id="hud-net"></div>
       </div>
       <div class="hud-panel p2">
-        <div class="hud-name">PLAYER 2</div>
+        <div class="hud-name" id="p2name">PLAYER 2</div>
         <div class="hud-score" id="s2">0</div>
         <div class="hud-sub">🦟 <span id="k2">0</span> hunted</div>
+        <div class="hud-combo" id="c2"></div>
         <div class="hud-buff" id="b2"></div>
       </div>
     </div>
     <div class="hud-bottom">
+      <button class="btn small" id="btn-taunt1" title="P1 taunt">🗯 Taunt P1</button>
       <button class="btn small" id="btn-pause">⏸ Pause</button>
       <button class="btn small" id="btn-restart">↻ Restart</button>
       <button class="btn small" id="btn-mute">🔊</button>
+      <button class="btn small" id="btn-taunt2" title="P2 taunt">🗯 Taunt P2</button>
+    </div>
+  </div>
+
+  <!-- ================= EVENT BANNER ================= -->
+  <div id="event-banner">
+    <div class="eb-icon" id="eb-icon">🦟</div>
+    <div>
+      <div class="eb-title" id="eb-title">EVENT!</div>
+      <div class="eb-sub" id="eb-sub"></div>
     </div>
   </div>
 
@@ -170,15 +296,31 @@ kbd{
       <div class="title-mos">🦟</div>
       <h1 class="game-title">MOSQUITO<span>BAT BATTLE</span></h1>
       <p class="tagline">2 PLAYERS · 1 KEYBOARD · ZERO MERCY</p>
+      <div class="name-row">
+        <input class="name-in p1in" id="name1" maxlength="12" placeholder="PLAYER 1" spellcheck="false" autocomplete="off">
+        <span class="vs">VS</span>
+        <input class="name-in p2in" id="name2" maxlength="12" placeholder="PLAYER 2" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="mode-select net-row">
+        <button class="mode-btn sel" data-net="local">🏠 LOCAL MULTIPLAYER<small>2 players · 1 keyboard</small></button>
+        <button class="mode-btn" data-net="online">🌐 ONLINE MULTIPLAYER<small>invite a friend · play anywhere</small></button>
+      </div>
       <div class="mode-select">
         <button class="mode-btn sel" data-mode="classic">🏆 Classic<small>2 min · most kills wins</small></button>
         <button class="mode-btn" data-mode="timeattack">⚡ Time Attack<small>60 seconds of chaos</small></button>
         <button class="mode-btn" data-mode="survival">☠️ Survival<small>the swarm grows stronger</small></button>
       </div>
+      <div class="mode-select diff-row">
+        <button class="mode-btn" data-diff="easy">😴 Easy<small>slow bugs, calm storms</small></button>
+        <button class="mode-btn sel" data-diff="medium">🔥 Medium<small>the real deal</small></button>
+        <button class="mode-btn" data-diff="insane">💀 INSANE<small>extreme speed · chaos events</small></button>
+      </div>
       <button class="btn primary" id="btn-play">▶ PLAY</button>
       <div class="menu-row">
         <button class="btn" id="btn-help">❓ Help &amp; Controls</button>
+        <button class="btn" id="btn-lb-menu">📊 Leaderboard</button>
         <button class="btn" id="btn-sfx">🔊 SFX</button>
+        <div class="vol-row"><label for="vol-music">🎵</label><input type="range" id="vol-music" min="0" max="100" value="42" title="Music volume"></div>
         <button class="btn" id="btn-music">🎵 Music</button>
       </div>
     </div>
@@ -213,8 +355,9 @@ kbd{
             <li>Mosquitoes spawn around the arena and fly around in wild, unpredictable patterns.</li>
             <li>Move your bat close to a mosquito and <b>swing</b> — everything inside your zap range gets fried.</li>
             <li>Each swing has a short <b>cooldown</b> (the white ring around your bat), so don't spam it blindly.</li>
-            <li><b>Scoring:</b> normal 🦟 +1 · fast 🦟 +2 · chunky 🦟 +1 · golden 🌟 +5.</li>
-            <li><b>Power-ups</b> drop from kills and spawn in the arena: walk over them to grab.</li>
+            <li><b>Scoring:</b> normal 🦟 +1 · fast 🦟 +2 · chaser/speedy +2/+3 · chunky 🦟 +1 · golden 🌟 +10 · <b>BOSS</b> +25!</li>
+            <li><b>Combos:</b> kill quickly in a row for ×2 (3 kills), ×3 (5 kills), ×5 (8 kills) multipliers + streak bonuses.</li>
+            <li><b>Power-ups</b> spawn in the arena: walk over them to grab. Taunt your rival with the 🗯 buttons!</li>
             <li>Press <kbd>ESC</kbd> or <kbd>P</kbd> anytime to pause.</li>
           </ul>
         </div>
@@ -222,8 +365,32 @@ kbd{
           <h3>🎁 POWER-UPS</h3>
           <ul>
             <li><b>⚡ Speed Boost</b> (yellow) — move 45% faster for 6 seconds.</li>
-            <li><b>◎ Big Bat</b> (green) — your swing hit area grows 50% bigger for 8 seconds.</li>
+            <li><b>◎ Mega Bat</b> (green) — your swing hit area grows 50% bigger for 8 seconds.</li>
             <li><b>×2 Points</b> (pink) — every mosquito you kill is worth double for 8 seconds.</li>
+            <li><b>🌩 Electric Shock</b> (blue) — instantly fries every mosquito nearby.</li>
+            <li><b>❄ Freeze</b> (icy) — freezes ALL mosquitoes for 5 seconds.</li>
+            <li><b>🧲 Magnet</b> (purple) — drags nearby mosquitoes toward you for 6 seconds.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h3>🦟 MOSQUITO TYPES</h3>
+          <ul>
+            <li><b>🌟 Golden</b> — rare, very fast, worth <b>+10</b>.</li>
+            <li><b>💀 Giant Boss</b> — huge, takes <b>6 hits</b>, worth <b>+25</b> to whoever lands the killing blow.</li>
+            <li><b>💨 Speedy</b> — extremely fast, changes direction unpredictably.</li>
+            <li><b>🎯 Chaser</b> — actively hunts down your bat.</li>
+            <li><b>🌪 Swarm</b> — arrives in huge groups during swarm events.</li>
+          </ul>
+        </div>
+        <div class="help-card">
+          <h3>⚡ RANDOM EVENTS</h3>
+          <ul>
+            <li><b>🦟 Swarm Attack</b> — 20–30 mosquitoes flood the arena.</li>
+            <li><b>🌑 Darkness</b> — the lights go out; only your bat glows.</li>
+            <li><b>🌪 Wind Storm</b> — gusts blow the whole swarm off course.</li>
+            <li><b>⛈ Electric Storm</b> — lightning strikes fry random mosquitoes.</li>
+            <li><b>🌟 Golden Rush</b> — a batch of golden mosquitoes appears.</li>
+            <li>Difficulty changes spawn rate, speed and event frequency. <b>INSANE</b> hurts.</li>
           </ul>
         </div>
         <div class="help-card">
@@ -233,6 +400,7 @@ kbd{
             <li><b>Time Attack:</b> 60 frantic seconds. Same rules, less time, more mosquitoes.</li>
             <li><b>Survival:</b> 90 seconds while the swarm relentlessly grows in number and speed. Endure it.</li>
             <li>Most points at the end = <b>WINNER</b>. Dead heat? It's a tie!</li>
+            <li>All-time records live in the <b>📊 Leaderboard</b> (saved in your browser).</li>
           </ul>
         </div>
       </div>
@@ -261,24 +429,148 @@ kbd{
       <div class="sub" id="ow-sub">CLASSIC MODE</div>
       <div class="ow-scores">
         <div class="ow-card" style="border:1px solid rgba(58,226,255,.4)">
-          <div class="n" style="color:#3ae2ff">PLAYER 1</div>
+          <div class="n" style="color:#3ae2ff" id="ow-n1">PLAYER 1</div>
           <div class="v" id="ow-s1">0</div>
           <div class="k"><span id="ow-k1">0</span> 🦟 hunted</div>
+          <div class="k">🔥 best combo ×<span id="ow-c1">0</span> · 💀 <span id="ow-b1">0</span> boss</div>
         </div>
         <div class="ow-card" style="border:1px solid rgba(255,159,67,.4)">
-          <div class="n" style="color:#ff9f43">PLAYER 2</div>
+          <div class="n" style="color:#ff9f43" id="ow-n2">PLAYER 2</div>
           <div class="v" id="ow-s2">0</div>
           <div class="k"><span id="ow-k2">0</span> 🦟 hunted</div>
+          <div class="k">🔥 best combo ×<span id="ow-c2">0</span> · 💀 <span id="ow-b2">0</span> boss</div>
         </div>
       </div>
       <div class="panel-btns">
         <button class="btn primary" id="btn-again">▶ Play Again</button>
+        <button class="btn" id="btn-lb-over">📊 Leaderboard</button>
         <button class="btn" id="btn-omenu">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEADERBOARD ================= -->
+  <div class="screen" id="scr-lb">
+    <div class="panel-box" style="max-width:680px">
+      <h2>📊 HALL OF FAME</h2>
+      <div class="sub">ALL-TIME RECORDS · SAVED IN YOUR BROWSER</div>
+      <div class="lb-grid">
+        <div class="lb-card"><div class="lb-v" id="lb-hi-score">0</div><div class="lb-k">🏆 BEST SCORE</div></div>
+        <div class="lb-card"><div class="lb-v" id="lb-hi-kills">0</div><div class="lb-k">🦟 MOST HUNTED</div></div>
+        <div class="lb-card"><div class="lb-v" id="lb-hi-combo">×0</div><div class="lb-k">🔥 BEST COMBO</div></div>
+        <div class="lb-card"><div class="lb-v" id="lb-hi-boss">0</div><div class="lb-k">💀 BOSSES SLAIN</div></div>
+        <div class="lb-card"><div class="lb-v" id="lb-games">0</div><div class="lb-k">🎮 GAMES PLAYED</div></div>
+        <div class="lb-card"><div class="lb-v" id="lb-hi-name">—</div><div class="lb-k">⭐ SCORE HOLDER</div></div>
+      </div>
+      <div class="lb-wins">
+        <div class="lb-w p1"><div class="lb-wv" id="lb-w1">0</div><div class="lb-wk" id="lb-w1k">P1 WINS</div></div>
+        <div class="lb-w"><div class="lb-wv" id="lb-ties">0</div><div class="lb-wk">TIES</div></div>
+        <div class="lb-w p2"><div class="lb-wv" id="lb-w2">0</div><div class="lb-wk" id="lb-w2k">P2 WINS</div></div>
+      </div>
+      <div class="panel-btns">
+        <button class="btn" id="btn-lb-reset">🗑 Reset Stats</button>
+        <button class="btn primary" id="btn-lb-back">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ONLINE HUB ================= -->
+  <div class="screen" id="scr-online">
+    <div class="menu-box" style="max-width:560px">
+      <div class="title-mos" style="font-size:42px">🌐</div>
+      <h2 class="lobby-title">ONLINE MULTIPLAYER</h2>
+      <p class="tagline">CREATE A ROOM · INVITE A FRIEND · ZERO MERCY</p>
+      <div class="join-err" id="online-warn" style="display:none">⚠️ Supabase is not configured yet — add your Project URL &amp; publishable key in the <b>CONFIG</b> section of index.html.</div>
+      <button class="btn primary" id="btn-create-room" style="margin-bottom:14px">🏠 CREATE A ROOM</button>
+      <div class="vs" style="margin:4px 0">— OR —</div>
+      <div class="name-row" style="margin-top:12px;margin-bottom:8px">
+        <input class="name-in" id="hub-roomid" maxlength="10" placeholder="ROOM CODE" spellcheck="false" autocomplete="off" style="text-transform:uppercase">
+        <button class="btn" id="btn-hub-join">🚀 JOIN</button>
+      </div>
+      <div class="menu-row">
+        <button class="btn" id="btn-online-back">← Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JOIN GAME ================= -->
+  <div class="screen" id="scr-join">
+    <div class="menu-box" style="max-width:520px">
+      <div class="title-mos" style="font-size:42px">🎮</div>
+      <h2 class="lobby-title">JOIN GAME</h2>
+      <div class="sub2">ROOM <b id="join-roomid">????????</b></div>
+      <div class="name-row">
+        <input class="name-in p2in" id="join-name" maxlength="12" placeholder="YOUR NAME" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="lp-ctrl" style="margin-bottom:4px">CHOOSE YOUR CONTROLS</div>
+      <div class="lp-pick" id="join-pick" style="margin-bottom:6px"></div>
+      <div class="join-err" id="join-err"></div>
+      <button class="btn primary" id="btn-do-join">🚀 JOIN ROOM</button>
+      <div class="menu-row">
+        <button class="btn" id="btn-join-back">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MULTIPLAYER LOBBY ================= -->
+  <div class="screen" id="scr-lobby">
+    <div class="menu-box" style="max-width:840px">
+      <div class="title-mos" style="font-size:42px">🌐</div>
+      <h2 class="lobby-title">MULTIPLAYER LOBBY</h2>
+      <div class="room-box">
+        <span class="room-id-lbl">ROOM</span>
+        <span class="room-id" id="lobby-roomid">········</span>
+        <button class="btn small" id="btn-copy-link">📋 Copy Link</button>
+        <button class="btn small" id="btn-share-link">📤 Share</button>
+      </div>
+      <div class="lobby-link" id="lobby-link">—</div>
+      <div class="lobby-players">
+        <div class="lp-card p1">
+          <div class="lp-top">
+            <span class="lp-dot on" id="lp1-dot"></span>
+            <span class="lp-name" id="lp1-name">PLAYER 1</span>
+            <span class="lp-tag">HOST</span>
+          </div>
+          <div class="lp-ctrl" id="lp1-ctrl">—</div>
+          <div class="lp-rd" id="lp1-rd">NOT READY</div>
+          <div class="lp-pick" id="lp1-pick"></div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="lp-card p2">
+          <div class="lp-top">
+            <span class="lp-dot off" id="lp2-dot"></span>
+            <span class="lp-name" id="lp2-name">—</span>
+            <span class="lp-tag">GUEST</span>
+          </div>
+          <div class="lp-ctrl" id="lp2-ctrl">—</div>
+          <div class="lp-rd" id="lp2-rd">WAITING…</div>
+          <div class="lp-pick" id="lp2-pick"></div>
+        </div>
+      </div>
+      <div class="lobby-status" id="lobby-status">🟢 Connected</div>
+      <div class="menu-row" style="margin-top:16px">
+        <button class="btn" id="btn-ready">✋ READY</button>
+        <button class="btn primary" id="btn-start" style="font-size:16px;padding:13px 34px;letter-spacing:2px">▶ START GAME</button>
+        <button class="btn" id="btn-leave-room">🚪 Leave Room</button>
+      </div>
+      <div class="lobby-link" style="margin-top:14px;margin-bottom:0">Share the invite link — your friend opens it and joins as Player 2. Each player picks their own controls.</div>
+    </div>
+  </div>
+
+  <!-- ================= NET OVERLAY ================= -->
+  <div id="net-ov">
+    <div class="panel-box">
+      <div id="net-ov-icon">📡</div>
+      <div id="net-ov-txt">CONNECTION LOST</div>
+      <div class="sub" id="net-ov-sub">Reconnecting…</div>
+      <div class="panel-btns" style="margin-top:18px">
+        <button class="btn" id="net-ov-btn" style="display:none">🏠 Main Menu</button>
       </div>
     </div>
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (() => {
 'use strict';
@@ -303,6 +595,117 @@ function rr(c, x, y, w, h, r) {
   c.closePath();
 }
 const blurActive = () => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); };
+
+/* ================================================================
+   ==================  ONLINE MULTIPLAYER CONFIG  ==================
+   Paste your Supabase credentials below.
+
+   1. https://supabase.com/dashboard  →  New project
+   2. Project Settings → API  →  copy:
+        - Project URL        → SUPABASE_URL
+        - Project API key (publishable / anon / public) → SUPABASE_ANON_KEY
+   3. Realtime is enabled by default on new projects.
+   Only client-safe PUBLIC keys go here — never a secret/service-role key.
+   ================================================================ */
+const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR-PUBLISHABLE-ANON-KEY';
+/* ================================================================= */
+
+function netConfigured() {
+  return !!window.supabase &&
+         typeof window.supabase.createClient === 'function' &&
+         SUPABASE_URL.indexOf('YOUR-') === -1 &&
+         SUPABASE_ANON_KEY.indexOf('YOUR-') === -1;
+}
+
+/* ---------- control schemes (each player picks independently) ---------- */
+const CTRL = {
+  wasd:   { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', swing: 'Space', label: 'WASD + SPACE' },
+  arrows: { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', swing: 'Enter', label: 'ARROWS + ENTER' }
+};
+
+/* ---------- mosquito / power-up type indexes (compact snapshots) ---------- */
+const MT_IDS = ['normal', 'fast', 'big', 'golden', 'speedy', 'chaser', 'swarm', 'boss'];
+const MT_IX = {}; MT_IDS.forEach((t, i) => MT_IX[t] = i);
+
+/* ---------- net state ---------- */
+function genSid() { return 'S' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+function genRoomId() {
+  const CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const a = new Uint8Array(8);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for (let i = 0; i < 8; i++) a[i] = Math.floor(Math.random() * 256);
+  return Array.from(a, b => CH[b % CH.length]).join('');
+}
+
+const NET = {
+  on: false,                 // an online match is live
+  role: null,                // 'host' | 'guest'
+  roomId: null,
+  sid: genSid(),
+  client: null, channel: null,
+  sub: false,                // channel subscribed
+  conn: 'offline',           // offline | connecting | connected | reconnecting | disconnected
+  mySide: 0,
+  myName: '', myCtrl: 'wasd',
+  hostCtrl: 'wasd',
+  ready: false,              // my ready flag
+  peer: null,                // { sid, nm, ct, rd, online, lastSeen }
+  remote: { mx: 0, my: 0, sw: false },   // guest input as seen by host
+  lastCfg: null,             // last start config (rematch)
+  fxq: [],                   // host → guest visual event queue
+  mosqId: 1,
+  gmosq: new Map(),          // guest: id → render mosquito
+  snapT: 0, inT: 0, pgT: 0,
+  ping: 0,
+  lastMsg: 0,
+  lost: false,               // guest: frozen by connection loss
+  pausedByLoss: false,
+  joinTO: null, reconnT: null, reconnN: 0,
+  presSeen: false, hostSeen: false, hostRd: false, hostInfo: null, helloT: 0, lostEsc: false
+};
+
+function netSend(payload) {
+  if (!NET.channel || !NET.sub) return;
+  try { NET.channel.send({ type: 'broadcast', event: 'msg', payload: payload }); } catch (e) {}
+}
+function hostLobbyName() {
+  return ($('name1').value.trim().toUpperCase() || 'PLAYER 1').slice(0, 12);
+}
+function inviteLink() {
+  return location.origin + location.pathname + '?room=' + NET.roomId;
+}
+function saveNetSession() {
+  try {
+    sessionStorage.setItem('mbb_net', JSON.stringify({
+      room: NET.roomId, sid: NET.sid, role: NET.role,
+      nm: NET.myName || hostLobbyName(),
+      ct: NET.role === 'host' ? NET.hostCtrl : NET.myCtrl
+    }));
+  } catch (e) {}
+}
+function clearNetSession() {
+  try { sessionStorage.removeItem('mbb_net'); } catch (e) {}
+}
+function cleanUrl() {
+  try { history.replaceState({}, '', location.pathname); } catch (e) {}
+}
+function setConn(state) {
+  NET.conn = state;
+  const dot = $('lobby-status');
+  if (dot && NET.roomId) {
+    const txt = { connected: '🟢 Connected', connecting: '🟡 Connecting…', reconnecting: '🟡 Reconnecting…', disconnected: '🔴 Disconnected', offline: '⚪ Offline' }[state] || state;
+    dot.textContent = txt + (NET.ping ? ' · ' + NET.ping + 'ms' : '');
+  }
+}
+function showNetOv(icon, txt, sub, withBtn) {
+  $('net-ov-icon').textContent = icon;
+  $('net-ov-txt').textContent = txt;
+  $('net-ov-sub').textContent = sub;
+  $('net-ov-btn').style.display = withBtn ? '' : 'none';
+  $('net-ov').classList.add('show');
+}
+function hideNetOv() { $('net-ov').classList.remove('show'); }
 
 /* ================= canvas ================= */
 const canvas = document.getElementById('arena');
@@ -364,7 +767,7 @@ function paintBG() {
 /* ================= audio ================= */
 const AudioSys = {
   ctx: null, master: null, sfx: null, music: null, buzzGain: null, noise: null,
-  muted: false, sfxOn: true, musicOn: true,
+  muted: false, sfxOn: true, musicOn: true, musicVol: 0.42,
   step: 0, nextNote: 0,
 
   init() {
@@ -375,7 +778,7 @@ const AudioSys = {
     this.master = c.createGain(); this.master.gain.value = this.muted ? 0 : 0.9;
     this.master.connect(c.destination);
     this.sfx = c.createGain(); this.sfx.gain.value = this.sfxOn ? 1 : 0; this.sfx.connect(this.master);
-    this.music = c.createGain(); this.music.gain.value = this.musicOn ? 0.42 : 0; this.music.connect(this.master);
+    this.music = c.createGain(); this.music.gain.value = this.musicOn ? this.musicVol : 0; this.music.connect(this.master);
     // noise buffer
     const buf = c.createBuffer(1, c.sampleRate, c.sampleRate);
     const d = buf.getChannelData(0);
@@ -427,12 +830,64 @@ const AudioSys = {
     const t = this.ctx.currentTime;
     this._noise(t, 0.13, 0.22, 'bandpass', 1700, 320);
   },
-  zap(big) {
+  zap(big, f0) {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
-    this._osc('square', big ? 1200 : 950, 160, t, 0.12, 0.24);
+    const f = f0 || (big ? 1200 : 950);
+    this._osc('square', f, 160, t, 0.12, 0.24);
     this._noise(t, 0.07, 0.18, 'highpass', 2600);
-    if (big) this._osc('square', 1600, 200, t + 0.03, 0.14, 0.16);
+    if (big) this._osc('square', f * 1.35, 200, t + 0.03, 0.14, 0.16);
+  },
+  shock(vol) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime, v = vol || 1;
+    this._osc('square', 320, 50, t, 0.25, 0.28 * v);
+    this._noise(t, 0.22, 0.3 * v, 'highpass', 3000, 700);
+    this._osc('sawtooth', 1800, 200, t, 0.18, 0.12 * v);
+  },
+  freezeS() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this._osc('sine', 1500, 380, t, 0.45, 0.2);
+    this._osc('sine', 2200, 620, t + 0.05, 0.4, 0.1);
+    this._noise(t, 0.3, 0.08, 'highpass', 5000);
+  },
+  magnetS() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this._osc('triangle', 190, 430, t, 0.28, 0.2);
+    this._osc('triangle', 280, 620, t + 0.1, 0.28, 0.14);
+  },
+  tauntS() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this._osc('square', 470, 640, t, 0.08, 0.14);
+    this._osc('square', 640, 880, t + 0.09, 0.1, 0.14);
+  },
+  eventS() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    [392, 523, 659].forEach(f => this._osc('triangle', f, 0, t, 0.55, 0.15));
+    this._osc('triangle', 784, 0, t + 0.16, 0.5, 0.13);
+  },
+  comboS(mul) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const base = 500 + mul * 90;
+    this._osc('sine', base, 0, t, 0.09, 0.16);
+    this._osc('sine', base * 1.33, 0, t + 0.07, 0.09, 0.16);
+    this._osc('sine', base * 1.66, 0, t + 0.14, 0.14, 0.18);
+  },
+  stingS() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    [784, 988, 1175, 1568].forEach((f, i) => this._osc('triangle', f, 0, t + i * 0.07, 0.16, 0.14));
+  },
+  bossHit() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    this._osc('square', 110, 55, t, 0.14, 0.26);
+    this._noise(t, 0.08, 0.14, 'lowpass', 900);
   },
   score() {
     if (!this.ctx) return;
@@ -488,15 +943,23 @@ const AudioSys = {
 };
 
 /* ================= game state ================= */
-const SWING_DUR = 0.24, COOL = 0.55;
+const SWING_DUR = 0.24, COOL = 0.55, COMBO_WINDOW = 2.2;
 const MODES = {
   classic:    { label: 'CLASSIC',     dur: 120, spawn: 1.10, max: 26, spd: 1.0,  survival: false },
   timeattack: { label: 'TIME ATTACK', dur: 60,  spawn: 0.80, max: 34, spd: 1.15, survival: false },
   survival:   { label: 'SURVIVAL',    dur: 90,  spawn: 1.35, max: 24, spd: 1.0,  survival: true  }
 };
+const DIFFS = {
+  easy:   { label: 'EASY',   spawn: 1.5,  spd: 0.8,  evMul: 1.6,  bossCh: 0.02,  specCh: 0.16 },
+  medium: { label: 'MEDIUM', spawn: 1.0,  spd: 1.0,  evMul: 1.0,  bossCh: 0.035, specCh: 0.22 },
+  insane: { label: 'INSANE', spawn: 0.65, spd: 1.35, evMul: 0.55, bossCh: 0.06,  specCh: 0.34 }
+};
 
-const S = { screen: 'menu', mode: 'classic' };
-let players = [], mosq = [], pows = [], parts = [], floats = [], splats = [];
+const S = {
+  screen: 'menu', mode: 'classic', diff: 'medium', lbFrom: 'menu', netMode: 'local',
+  event: null, eventT: 0, nextEvent: 16, freezeT: 0, strikeT: 0, windX: 0, windY: 0, bannerT: 0
+};
+let players = [], mosq = [], pows = [], parts = [], floats = [], splats = [], bolts = [];
 let gtime = 0, elapsed = 0, timeLeft = 0, spawnTimer = 0, powTimer = 10, totalKills = 0, shake = 0;
 
 const P_COLORS = [
@@ -504,34 +967,55 @@ const P_COLORS = [
   { main: '#ff9f43', glow: 'rgba(255,159,67,' }
 ];
 
-function makePlayer(side) {
+function makePlayer(side, name, ctrlId) {
+  const c = CTRL[ctrlId] || (side === 0 ? CTRL.wasd : CTRL.arrows);
+  const px = side === 0 ? W * 0.28 : W * 0.72;
   return {
     side,
-    x: side === 0 ? W * 0.28 : W * 0.72,
+    name: name || (side === 0 ? 'PLAYER 1' : 'PLAYER 2'),
+    x: px,
     y: H / 2,
-    keys: side === 0
-      ? { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD' }
-      : { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight' },
+    tx: px,
+    ty: H / 2,
+    keys: { up: c.up, left: c.left, down: c.down, right: c.right },
+    swingKey: c.swing,
     speed: 330,
-    score: 0, kills: 0,
+    score: 0, kills: 0, bossKills: 0,
     swingT: 0, cool: 0,
-    speedT: 0, bigT: 0, dblT: 0
+    speedT: 0, bigT: 0, dblT: 0, magnetT: 0,
+    combo: 0, comboT: 0, bestCombo: 0,
+    tauntT: 0, tauntCd: 0, tauntMsg: ''
   };
 }
 
+/* ================= mosquito types ================= */
+const MT = {
+  normal: { r: 9,  spd: [55, 105],  pts: 1 },
+  fast:   { r: 7,  spd: [130, 185], pts: 2 },
+  big:    { r: 14, spd: [38, 65],   pts: 1 },
+  golden: { r: 8,  spd: [125, 185], pts: 10 },
+  speedy: { r: 6,  spd: [205, 270], pts: 3 },
+  chaser: { r: 9,  spd: [115, 155], pts: 2 },
+  swarm:  { r: 6,  spd: [95, 145],  pts: 1 },
+  boss:   { r: 20, spd: [32, 52],   pts: 25, hp: 6 }
+};
+
 /* ================= spawning ================= */
-function spawnMosquito() {
-  const roll = Math.random();
-  let type = 'normal';
-  if (elapsed > 8 && roll < 0.08) type = 'golden';
-  else if (roll < 0.30) type = 'fast';
-  else if (roll < 0.42) type = 'big';
-  const T = {
-    normal: { r: 9,  spd: rnd(55, 105),  pts: 1 },
-    fast:   { r: 7,  spd: rnd(130, 185), pts: 2 },
-    big:    { r: 14, spd: rnd(38, 65),   pts: 1 },
-    golden: { r: 8,  spd: rnd(100, 150), pts: 5 }
-  }[type];
+function spawnMosquito(force) {
+  const d = DIFFS[S.diff];
+  let type = force;
+  if (!type) {
+    const roll = Math.random();
+    const bossAlive = mosq.some(m => m.type === 'boss');
+    if (elapsed > 6 && roll < 0.06) type = 'golden';
+    else if (elapsed > 14 && !bossAlive && roll < 0.06 + d.bossCh) type = 'boss';
+    else if (elapsed > 5 && roll < 0.06 + d.bossCh + d.specCh * 0.5) type = 'speedy';
+    else if (elapsed > 5 && roll < 0.06 + d.bossCh + d.specCh) type = 'chaser';
+    else if (roll < 0.34) type = 'fast';
+    else if (roll < 0.46) type = 'big';
+    else type = 'normal';
+  }
+  const T = MT[type];
   const e = Math.floor(rnd(4));
   let x, y;
   if (e === 0)      { x = rnd(50, W - 50); y = 34; }
@@ -540,17 +1024,27 @@ function spawnMosquito() {
   else              { x = W - 34; y = rnd(50, H - 50); }
   const ang = rnd(TAU);
   mosq.push({
-    x, y, angle: ang, target: ang, speed: T.spd, r: T.r, pts: T.pts, type,
+    id: NET.mosqId++,
+    x, y, angle: ang, target: ang, speed: rnd(T.spd[0], T.spd[1]), r: T.r, pts: T.pts, type,
+    hp: T.hp || 1, hurtT: 0,
     turnT: rnd(1), mul: 1, t: 0, spawnT: 0.55,
     wf: rnd(6, 11), ph: rnd(TAU), wa: rnd(25, 55)
   });
 }
 
+function spawnSwarm(n) {
+  for (let i = 0; i < n; i++) spawnMosquito('swarm');
+}
+
 const POW_TYPES = [
-  { id: 'speed', color: '#ffe14d', icon: '⚡', label: 'SPEED BOOST!' },
-  { id: 'big',   color: '#5dff9a', icon: '◎',  label: 'BIG BAT!' },
-  { id: 'dbl',   color: '#ff6ec7', icon: '×2', label: 'DOUBLE POINTS!' }
+  { id: 'speed',  color: '#ffe14d', icon: '⚡', label: 'SPEED BOOST!' },
+  { id: 'big',    color: '#5dff9a', icon: '◎',  label: 'MEGA BAT!' },
+  { id: 'dbl',    color: '#ff6ec7', icon: '×2', label: 'DOUBLE POINTS!' },
+  { id: 'shock',  color: '#6fd8ff', icon: '🌩', label: 'ELECTRIC SHOCK!' },
+  { id: 'freeze', color: '#a8e6ff', icon: '❄', label: 'FREEZE!' },
+  { id: 'magnet', color: '#c77dff', icon: '🧲', label: 'MAGNET!' }
 ];
+const POW_IX = {}; POW_TYPES.forEach((t, i) => POW_IX[t.id] = i);
 function spawnPow() {
   const t = POW_TYPES[Math.floor(rnd(POW_TYPES.length))];
   pows.push({ x: rnd(120, W - 120), y: rnd(110, H - 110), type: t, life: 9, t: 0 });
@@ -558,6 +1052,7 @@ function spawnPow() {
 
 /* ================= effects ================= */
 function sparks(x, y, n, color) {
+  if (parts.length > 220) n = Math.min(n, 5);
   for (let i = 0; i < n; i++) {
     const a = rnd(TAU), sp = rnd(60, 340);
     parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rnd(0.3, 0.7), max: 0.7, size: rnd(2, 4.5), color });
@@ -568,42 +1063,118 @@ function addFloat(x, y, txt, color, size) {
   floats.push({ x, y, txt, color, size: size || 15, life: 1.1 });
 }
 
+/* ================= taunts ================= */
+const TAUNTS = [
+  'Too slow! 😂', 'Gotcha! 🎯', 'Mosquito Master! 👑', 'Try harder! 💪',
+  'Zap zap zap! ⚡', "Where's the blood? 🩸", 'Bat outta here! 🦇', 'Swat team! 🚁',
+  'Bye bye bugs! 👋', 'Sweet justice! ⚖️', 'Smashed it! 💥', 'Begone! 🧢'
+];
+function doTaunt(p) {
+  if (S.screen !== null || p.tauntCd > 0) return;
+  p.tauntT = 1.9; p.tauntCd = 4;
+  p.tauntMsg = TAUNTS[Math.floor(rnd(TAUNTS.length))];
+  AudioSys.tauntS();
+}
+
 /* ================= gameplay ================= */
 function trySwing(p) {
   if (p.cool <= 0) {
     p.swingT = SWING_DUR;
     p.cool = COOL;
     AudioSys.swing();
+    if (NET.on && NET.role === 'host' && p.side === 1) NET.fxq.push(['sw', 1]);
   }
 }
 
+function comboMul(c) { return c >= 8 ? 5 : c >= 5 ? 3 : c >= 3 ? 2 : 1; }
+
 function killMosquito(i, p, m) {
   mosq.splice(i, 1);
-  const pts = m.pts * (p.dblT > 0 ? 2 : 1);
+  if (p.comboT > 0) p.combo++; else p.combo = 1;
+  p.comboT = COMBO_WINDOW;
+  if (p.combo > p.bestCombo) p.bestCombo = p.combo;
+  const mul = comboMul(p.combo);
+  let pts = m.pts * mul * (p.dblT > 0 ? 2 : 1);
+  let streak = null;
+  if (p.combo === 5)  streak = ['KILLING SPREE! +5', 5];
+  if (p.combo === 10) streak = ['RAMPAGE!! +10', 10];
+  if (p.combo === 15) streak = ['MOSQUITO MASTER!! +15', 15];
+  if (p.combo === 20) streak = ['UNSTOPPABLE!!! +20', 20];
+  if (streak) pts += streak[1];
   p.score += pts; p.kills++; totalKills++;
-  addFloat(m.x, m.y - 16, '+' + pts, P_COLORS[p.side].main, m.pts >= 5 ? 22 : 15);
-  if (m.type === 'golden') addFloat(m.x, m.y - 40, 'GOLDEN!', '#ffd75e', 14);
-  splats.push({ x: m.x, y: m.y, r: m.r, rot: rnd(TAU), life: 1.8, max: 1.8, gold: m.type === 'golden' });
-  sparks(m.x, m.y, m.pts >= 5 ? 20 : 11, m.type === 'golden' ? '#ffd75e' : P_COLORS[p.side].main);
-  shake = Math.min(14, shake + (m.pts >= 5 ? 8 : 3) + (m.type === 'big' ? 3 : 0));
-  AudioSys.zap(m.pts >= 5 || m.type === 'big');
+  if (m.type === 'boss') p.bossKills++;
+  const col = P_COLORS[p.side].main;
+  addFloat(m.x, m.y - 16, '+' + pts, col, m.pts >= 10 ? 24 : 15);
+  if (m.type === 'golden') addFloat(m.x, m.y - 40, 'GOLDEN! 🌟', '#ffd75e', 14);
+  if (m.type === 'boss') addFloat(m.x, m.y - 48, 'BOSS DOWN!', '#ff5d5d', 21);
+  if (p.combo === 3 || p.combo === 5 || p.combo === 8) {
+    addFloat(W / 2, H * 0.3, '🔥 COMBO ×' + comboMul(p.combo) + '!', '#ff9f43', 30);
+    AudioSys.comboS(comboMul(p.combo));
+  }
+  if (streak) {
+    addFloat(W / 2, H * 0.38, streak[0], col, 25);
+    AudioSys.stingS();
+  }
+  splats.push({ x: m.x, y: m.y, r: m.r, rot: rnd(TAU), life: 1.8, max: 1.8, gold: m.type === 'golden' || m.type === 'boss' });
+  sparks(m.x, m.y, (m.pts >= 10 || m.type === 'boss') ? 22 : 11, m.type === 'golden' ? '#ffd75e' : m.type === 'boss' ? '#ff5d5d' : col);
+  shake = Math.min(16, shake + (m.pts >= 10 ? 8 : 3) + (m.type === 'big' ? 3 : 0) + (m.type === 'boss' ? 10 : 0));
+  AudioSys.zap(m.pts >= 10 || m.type === 'big' || m.type === 'boss', typePitch(m.type));
   AudioSys.score();
+  if (NET.on && NET.role === 'host') {
+    NET.fxq.push(['k', m.x, m.y, MT_IX[m.type], pts, p.side, p.combo]);
+    if (streak) NET.fxq.push(['sb', streak[0], p.side]);
+  }
+}
+
+function typePitch(t) {
+  return t === 'speedy' ? 1350 : t === 'chaser' ? 800 : t === 'swarm' ? 1080 :
+         t === 'golden' ? 1150 : t === 'boss' ? 150 : t === 'big' ? 700 : 950;
+}
+
+function shockBlast(p) {
+  for (let i = mosq.length - 1; i >= 0; i--) {
+    const m = mosq[i];
+    if (m.spawnT <= 0 && Math.hypot(m.x - p.x, m.y - p.y) < 250) killMosquito(i, p, m);
+  }
+  parts.push({ ring: true, x: p.x, y: p.y, r: 20, max: 260, life: 0.45, maxLife: 0.45, color: '#6fd8ff' });
+  parts.push({ ring: true, x: p.x, y: p.y, r: 10, max: 170, life: 0.35, maxLife: 0.35, color: '#ffffff' });
+  sparks(p.x, p.y, 18, '#6fd8ff');
+  shake = Math.min(18, shake + 12);
+  AudioSys.shock(1);
+  if (NET.on && NET.role === 'host') NET.fxq.push(['sh', p.x, p.y]);
 }
 
 function updateMosquito(m, dt, smul) {
   m.t += dt;
+  if (m.hurtT > 0) m.hurtT -= dt;
   if (m.spawnT > 0) { m.spawnT -= dt; return; }
-  m.turnT -= dt;
-  if (m.turnT <= 0) {
-    m.turnT = rnd(0.4, 1.6);
-    m.target = m.angle + rnd(-2.2, 2.2);
-    m.mul = rnd(0.55, 1.5);
-    if (Math.random() < 0.12) m.mul *= 2;
+  if (S.freezeT > 0) {
+    m.x += Math.cos(m.angle) * m.speed * 0.06 * dt;
+    m.y += Math.sin(m.angle) * m.speed * 0.06 * dt;
+    return;
   }
-  m.angle = lerpAngle(m.angle, m.target, clamp(2.2 * dt, 0, 1));
+  if (m.type === 'chaser' && players.length) {
+    let best = null, bd = 1e9;
+    for (const p of players) {
+      const d = Math.hypot(p.x - m.x, p.y - m.y);
+      if (d < bd) { bd = d; best = p; }
+    }
+    if (best) m.target = Math.atan2(best.y - m.y, best.x - m.x);
+    m.mul = 1.15;
+  } else {
+    m.turnT -= dt;
+    if (m.turnT <= 0) {
+      m.turnT = m.type === 'speedy' ? rnd(0.12, 0.45) : rnd(0.4, 1.6);
+      const spread = m.type === 'speedy' ? 3.1 : 2.2;
+      m.target = m.angle + rnd(-spread, spread);
+      m.mul = rnd(0.55, 1.5);
+      if (Math.random() < 0.12) m.mul *= 2;
+    }
+  }
+  m.angle = lerpAngle(m.angle, m.target, clamp((m.type === 'speedy' ? 4.5 : 2.2) * dt, 0, 1));
   const sp = m.speed * m.mul * smul;
-  m.x += Math.cos(m.angle) * sp * dt;
-  m.y += Math.sin(m.angle) * sp * dt + Math.sin(m.t * m.wf + m.ph) * m.wa * dt;
+  m.x += Math.cos(m.angle) * sp * dt + S.windX * dt;
+  m.y += Math.sin(m.angle) * sp * dt + Math.sin(m.t * m.wf + m.ph) * m.wa * dt + S.windY * dt;
   const pad = 26;
   if (m.x < pad)     { m.x = pad;     m.angle = Math.PI - m.angle; m.target = m.angle; }
   if (m.x > W - pad) { m.x = W - pad; m.angle = Math.PI - m.angle; m.target = m.angle; }
@@ -619,10 +1190,16 @@ function update(dt) {
   // players
   for (const p of players) {
     let dx = 0, dy = 0;
-    if (held.has(p.keys.up)) dy--;
-    if (held.has(p.keys.down)) dy++;
-    if (held.has(p.keys.left)) dx--;
-    if (held.has(p.keys.right)) dx++;
+    const isRemote = NET.on && NET.role === 'host' && p.side === 1;
+    if (isRemote) {
+      dx = NET.remote.mx; dy = NET.remote.my;
+      if (NET.remote.sw) { NET.remote.sw = false; trySwing(p); }
+    } else {
+      if (held.has(p.keys.up)) dy--;
+      if (held.has(p.keys.down)) dy++;
+      if (held.has(p.keys.left)) dx--;
+      if (held.has(p.keys.right)) dx++;
+    }
     if (dx || dy) { const l = Math.hypot(dx, dy); dx /= l; dy /= l; }
     const sp = p.speed * (p.speedT > 0 ? 1.45 : 1);
     p.x = clamp(p.x + dx * sp * dt, 60, W - 60);
@@ -632,38 +1209,69 @@ function update(dt) {
     p.speedT = Math.max(0, p.speedT - dt);
     p.bigT = Math.max(0, p.bigT - dt);
     p.dblT = Math.max(0, p.dblT - dt);
+    p.magnetT = Math.max(0, p.magnetT - dt);
+    p.comboT = Math.max(0, p.comboT - dt);
+    p.tauntT = Math.max(0, p.tauntT - dt);
+    p.tauntCd = Math.max(0, p.tauntCd - dt);
+    if (p.comboT <= 0) p.combo = 0;
 
-    // swing kills
+    // swing kills (bosses soak multiple hits)
     if (p.swingT > 0) {
       const hr = 92 + (p.bigT > 0 ? 48 : 0);
       for (let i = mosq.length - 1; i >= 0; i--) {
         const m = mosq[i];
         if (m.spawnT > 0) continue;
-        if (Math.hypot(m.x - p.x, m.y - p.y) < hr + m.r) killMosquito(i, p, m);
+        if (Math.hypot(m.x - p.x, m.y - p.y) < hr + m.r) {
+          if (m.type === 'boss' && m.hp > 1) {
+            m.hp--; m.hurtT = 0.2;
+            sparks(m.x, m.y, 8, '#ff5d5d');
+            addFloat(m.x, m.y - 34, m.hp + ' HP', '#ff5d5d', 13);
+            shake = Math.min(16, shake + 4);
+            AudioSys.bossHit();
+            if (NET.on && NET.role === 'host') NET.fxq.push(['bh', m.x, m.y, m.hp]);
+          } else {
+            killMosquito(i, p, m);
+          }
+        }
       }
     }
     // power-up pickup
     for (let i = pows.length - 1; i >= 0; i--) {
       const pw = pows[i];
       if (Math.hypot(pw.x - p.x, pw.y - p.y) < 52) {
-        if (pw.type.id === 'speed') p.speedT = 6;
-        else if (pw.type.id === 'big') p.bigT = 8;
-        else p.dblT = 8;
+        const id = pw.type.id;
+        if (id === 'speed') p.speedT = 6;
+        else if (id === 'big') p.bigT = 8;
+        else if (id === 'dbl') p.dblT = 8;
+        else if (id === 'magnet') { p.magnetT = 6; AudioSys.magnetS(); }
+        else if (id === 'freeze') { S.freezeT = 5; AudioSys.freezeS(); }
+        else if (id === 'shock') shockBlast(p);
         addFloat(pw.x, pw.y - 20, pw.type.label, pw.type.color, 16);
         sparks(pw.x, pw.y, 12, pw.type.color);
-        AudioSys.power();
+        if (id !== 'shock') AudioSys.power();
+        if (NET.on && NET.role === 'host') NET.fxq.push(['pu', pw.x, pw.y, POW_IX[pw.type.id]]);
         pows.splice(i, 1);
+      }
+    }
+    // magnet pull
+    if (p.magnetT > 0) {
+      for (const m of mosq) {
+        const dx2 = p.x - m.x, dy2 = p.y - m.y, d = Math.hypot(dx2, dy2);
+        if (d < 320 && d > 34 && m.spawnT <= 0) {
+          m.x += dx2 / d * 135 * dt;
+          m.y += dy2 / d * 135 * dt;
+        }
       }
     }
   }
 
   // spawning
-  const cfg = MODES[S.mode];
-  let interval = cfg.spawn, max = cfg.max, smul = cfg.spd;
+  const cfg = MODES[S.mode], dfc = DIFFS[S.diff];
+  let interval = cfg.spawn * dfc.spawn, max = cfg.max, smul = cfg.spd * dfc.spd;
   if (cfg.survival) {
-    interval = Math.max(0.32, 1.35 - elapsed * 0.012);
+    interval = Math.max(0.32, (1.35 - elapsed * 0.012) * dfc.spawn);
     max = Math.min(70, 18 + elapsed * 0.55);
-    smul = 1 + elapsed * 0.011;
+    smul = (1 + elapsed * 0.011) * dfc.spd;
   }
   spawnTimer -= dt;
   if (spawnTimer <= 0 && mosq.length < max) {
@@ -678,6 +1286,12 @@ function update(dt) {
 
   for (const m of mosq) updateMosquito(m, dt, smul);
 
+  // freeze timer
+  S.freezeT = Math.max(0, S.freezeT - dt);
+
+  // arena events
+  updateEvents(dt);
+
   // power-up lifetimes
   for (let i = pows.length - 1; i >= 0; i--) {
     pows[i].t += dt; pows[i].life -= dt;
@@ -690,6 +1304,96 @@ function update(dt) {
   AudioSys.musicTick();
 
   if (timeLeft <= 0) { timeLeft = 0; endGame(); }
+}
+
+/* ================= arena events ================= */
+const EVENTS = {
+  swarm:    { icon: '🦟', title: 'SWARM ATTACK!',  sub: 'A huge wave of mosquitoes floods in!', dur: 0 },
+  darkness: { icon: '🌑', title: 'DARKNESS FALLS!', sub: 'Lights out — hunt by feel!',           dur: 8 },
+  wind:     { icon: '🌪️', title: 'WIND STORM!',     sub: 'Gusts blow the swarm off course!',     dur: 10 },
+  estorm:   { icon: '⛈️', title: 'ELECTRIC STORM!', sub: 'Lightning strikes everywhere!',         dur: 8 },
+  golden:   { icon: '🌟', title: 'GOLDEN RUSH!',    sub: 'A batch of golden mosquitoes appears!', dur: 0 }
+};
+
+function startRandomEvent() {
+  const keys = Object.keys(EVENTS);
+  startEvent(keys[Math.floor(rnd(keys.length))]);
+}
+
+function startEvent(type) {
+  const ev = EVENTS[type];
+  S.event = type;
+  S.eventT = ev.dur;
+  S.nextEvent = rnd(16, 28) * DIFFS[S.diff].evMul;
+  if (type === 'swarm') {
+    spawnSwarm(Math.floor(rnd(20, 31)));
+    shake = Math.min(16, shake + 6);
+  } else if (type === 'golden') {
+    for (let i = 0; i < 5; i++) spawnMosquito('golden');
+  } else if (type === 'estorm') {
+    S.strikeT = 0.3;
+  }
+  showBanner(ev.icon, ev.title, ev.sub);
+  AudioSys.eventS();
+  if (NET.on && NET.role === 'host') NET.fxq.push(['bn', ev.icon, ev.title, ev.sub]);
+}
+
+function updateEvents(dt) {
+  if (S.bannerT > 0) {
+    S.bannerT -= dt;
+    if (S.bannerT <= 0) $('event-banner').classList.remove('show');
+  }
+  if (S.event) {
+    S.eventT -= dt;
+    if (S.event === 'wind') {
+      S.windX = Math.sin(gtime * 0.9) * 85;
+      S.windY = Math.cos(gtime * 0.6) * 45;
+    }
+    if (S.event === 'estorm') {
+      S.strikeT -= dt;
+      if (S.strikeT <= 0) {
+        S.strikeT = rnd(0.35, 0.7);
+        electricStrike();
+      }
+    }
+    if (S.eventT <= 0) {
+      S.event = null; S.windX = 0; S.windY = 0;
+    }
+  } else {
+    S.nextEvent -= dt;
+    if (S.nextEvent <= 0) startRandomEvent();
+  }
+}
+
+function electricStrike() {
+  if (!mosq.length) return;
+  const m = mosq[Math.floor(rnd(mosq.length))];
+  const seed = rnd(1000);
+  bolts.push({ x: m.x, y: m.y, life: 0.22, max: 0.22, seed: seed });
+  shake = Math.min(16, shake + 3);
+  AudioSys.shock(0.5);
+  if (NET.on && NET.role === 'host') NET.fxq.push(['bo', m.x, m.y, seed]);
+  let bi = -1, bd = 75;
+  for (let i = mosq.length - 1; i >= 0; i--) {
+    const d = Math.hypot(mosq[i].x - m.x, mosq[i].y - m.y);
+    if (d < bd) { bd = d; bi = i; }
+  }
+  if (bi >= 0) {
+    let p = players[0];
+    if (Math.hypot(players[1].x - m.x, players[1].y - m.y) < Math.hypot(players[0].x - m.x, players[0].y - m.y)) p = players[1];
+    killMosquito(bi, p, mosq[bi]);
+  }
+}
+
+function showBanner(icon, title, sub) {
+  $('eb-icon').textContent = icon;
+  $('eb-title').textContent = title;
+  $('eb-sub').textContent = sub;
+  const b = $('event-banner');
+  b.classList.remove('show');
+  void b.offsetWidth;
+  b.classList.add('show');
+  S.bannerT = 3;
 }
 
 function updateEffects(dt) {
@@ -710,6 +1414,10 @@ function updateEffects(dt) {
   for (let i = splats.length - 1; i >= 0; i--) {
     splats[i].life -= dt;
     if (splats[i].life <= 0) splats.splice(i, 1);
+  }
+  for (let i = bolts.length - 1; i >= 0; i--) {
+    bolts[i].life -= dt;
+    if (bolts[i].life <= 0) bolts.splice(i, 1);
   }
   shake = Math.max(0, shake - dt * 34);
 }
@@ -758,25 +1466,33 @@ function drawPow(pw) {
 
 function drawMosquito(m) {
   const grow = m.spawnT > 0 ? clamp(1 - m.spawnT / 0.55, 0.15, 1) : 1;
-  const sc = grow * (m.type === 'big' ? 1.5 : m.type === 'fast' ? 0.85 : 1);
+  const small = m.type === 'fast' || m.type === 'speedy' || m.type === 'swarm';
+  const sc = grow * (m.type === 'big' ? 1.5 : m.type === 'boss' ? 2.9 : small ? 0.85 : 1);
   ctx.save();
   ctx.translate(m.x, m.y);
   ctx.rotate(m.angle);
   ctx.scale(sc, sc);
   const flap = Math.sin(m.t * 46 + m.ph) * 0.55;
+  // speedy motion trail
+  if (m.type === 'speedy') {
+    ctx.fillStyle = 'rgba(150,110,220,.28)';
+    for (const tx of [-13, -21]) {
+      ctx.beginPath(); ctx.ellipse(tx, 0, 6, 3, 0, 0, TAU); ctx.fill();
+    }
+  }
   // wings
-  ctx.fillStyle = 'rgba(215,232,255,0.35)';
+  ctx.fillStyle = m.type === 'boss' ? 'rgba(255,190,190,0.28)' : 'rgba(215,232,255,0.35)';
   for (const sgn of [-1, 1]) {
     ctx.beginPath();
     ctx.ellipse(-5, sgn * 6, 9, 3.2, sgn * (0.6 + flap * 0.5), 0, TAU);
     ctx.fill();
   }
-  // glow for golden
-  if (m.type === 'golden') {
-    ctx.shadowColor = '#ffd75e'; ctx.shadowBlur = 16;
-  }
+  // glow
+  if (m.type === 'golden') { ctx.shadowColor = '#ffd75e'; ctx.shadowBlur = 16; }
+  if (m.type === 'boss')   { ctx.shadowColor = '#ff3b3b'; ctx.shadowBlur = 20; }
   // body
-  ctx.fillStyle = m.type === 'golden' ? '#e8b83a' : m.type === 'fast' ? '#3d3040' : '#2c2c34';
+  const BODY = { golden: '#e8b83a', fast: '#3d3040', boss: '#6b2130', chaser: '#54283a', speedy: '#43305c' };
+  ctx.fillStyle = BODY[m.type] || '#2c2c34';
   ctx.beginPath(); ctx.ellipse(-1, 0, 7.5, 4.2, 0, 0, TAU); ctx.fill();
   ctx.shadowBlur = 0;
   // stripes on big
@@ -784,12 +1500,24 @@ function drawMosquito(m) {
     ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.4;
     for (const sx of [-4, 0]) { ctx.beginPath(); ctx.moveTo(sx, -3.4); ctx.lineTo(sx, 3.4); ctx.stroke(); }
   }
+  // boss armor plates
+  if (m.type === 'boss') {
+    ctx.strokeStyle = 'rgba(255,120,120,.5)'; ctx.lineWidth = 1.6;
+    for (const sx of [-4.5, -1, 2.5]) { ctx.beginPath(); ctx.moveTo(sx, -3.8); ctx.lineTo(sx, 3.8); ctx.stroke(); }
+  }
   // head
-  ctx.fillStyle = m.type === 'golden' ? '#f5cf5a' : '#3a3a44';
-  ctx.beginPath(); ctx.arc(6.5, 0, 2.9, 0, TAU); ctx.fill();
+  const HEAD = { golden: '#f5cf5a', boss: '#8a2c3e', chaser: '#6e3348' };
+  ctx.fillStyle = HEAD[m.type] || '#3a3a44';
+  ctx.beginPath(); ctx.arc(6.5, 0, m.type === 'boss' ? 3.6 : 2.9, 0, TAU); ctx.fill();
+  // chaser angry eyes
+  if (m.type === 'chaser' || m.type === 'boss') {
+    ctx.fillStyle = m.type === 'boss' ? '#ff4040' : '#ff6b6b';
+    ctx.beginPath(); ctx.arc(7.6, -1.3, 0.9, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(7.6, 1.3, 0.9, 0, TAU); ctx.fill();
+  }
   // proboscis
-  ctx.strokeStyle = '#222'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(14, 0); ctx.stroke();
+  ctx.strokeStyle = '#222'; ctx.lineWidth = m.type === 'boss' ? 2 : 1.2;
+  ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(m.type === 'boss' ? 17 : 14, 0); ctx.stroke();
   // legs
   ctx.strokeStyle = 'rgba(30,30,38,.8)'; ctx.lineWidth = 1;
   for (const sgn of [-1, 1]) {
@@ -801,7 +1529,28 @@ function drawMosquito(m) {
       ctx.stroke();
     }
   }
+  // freeze tint
+  if (S.freezeT > 0) {
+    ctx.fillStyle = 'rgba(150,215,255,.42)';
+    ctx.beginPath(); ctx.ellipse(-1, 0, 8, 4.6, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(6.5, 0, 3.2, 0, TAU); ctx.fill();
+  }
+  // hurt flash
+  if (m.hurtT > 0) {
+    ctx.globalAlpha = clamp(m.hurtT / 0.2, 0, 1) * 0.75;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.ellipse(-1, 0, 8, 4.6, 0, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
   ctx.restore();
+  // boss HP bar (world space)
+  if (m.type === 'boss' && m.hp < MT.boss.hp && m.spawnT <= 0) {
+    const bw = 52, k = m.hp / MT.boss.hp;
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
+    rr(ctx, m.x - bw / 2, m.y - m.r - 18, bw, 7, 3.5); ctx.fill();
+    ctx.fillStyle = k > 0.5 ? '#ff5d5d' : '#ff2e2e';
+    rr(ctx, m.x - bw / 2 + 1, m.y - m.r - 17, (bw - 2) * k, 5, 2.5); ctx.fill();
+  }
 }
 
 function auraRing(r, color) {
@@ -823,14 +1572,15 @@ function drawBat(p) {
   ctx.save();
   ctx.translate(p.x, p.y);
   // buff auras (unrotated)
-  if (p.speedT > 0) auraRing(62, 'rgba(255,225,77,.55)');
-  if (p.bigT > 0)   auraRing(70, 'rgba(93,255,154,.55)');
-  if (p.dblT > 0)   auraRing(78, 'rgba(255,110,199,.55)');
+  if (p.speedT > 0)  auraRing(62, 'rgba(255,225,77,.55)');
+  if (p.bigT > 0)    auraRing(70, 'rgba(93,255,154,.55)');
+  if (p.dblT > 0)    auraRing(78, 'rgba(255,110,199,.55)');
+  if (p.magnetT > 0) auraRing(86, 'rgba(199,125,255,.5)');
   // label
   ctx.font = '900 12px Segoe UI, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = col; ctx.globalAlpha = 0.85;
-  ctx.fillText(p.side === 0 ? 'P1' : 'P2', 0, -62);
+  ctx.fillText(NET.on ? p.name : (p.side === 0 ? 'P1' : 'P2'), 0, -62);
   ctx.globalAlpha = 1;
 
   ctx.rotate(dir * swingAmt * 0.85);
@@ -898,6 +1648,81 @@ function drawBat(p) {
   ctx.restore();
 }
 
+function drawWind() {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(220,240,255,.9)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 12; i++) {
+    const px = (((i * 211 + gtime * S.windX * 2.2) % (W + 80)) + W + 80) % (W + 80) - 40;
+    const py = (((i * 149 + Math.sin(gtime * 0.8 + i) * 60) % H) + H) % H;
+    ctx.globalAlpha = 0.09 + 0.05 * Math.sin(gtime * 2 + i);
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px + S.windX * 0.4, py + S.windY * 0.4);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBolts() {
+  for (const b of bolts) {
+    const k = b.life / b.max;
+    ctx.save();
+    ctx.globalAlpha = k;
+    ctx.strokeStyle = '#bfe9ff'; ctx.lineWidth = 2.5;
+    ctx.shadowColor = '#6fd8ff'; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(b.x, b.y - 190);
+    for (let j = 1; j <= 6; j++) {
+      const tt = j / 6;
+      ctx.lineTo(b.x + Math.sin(b.seed + j * 2.7) * 16 * (1 - tt), b.y - 190 + tt * 190);
+    }
+    ctx.stroke();
+    ctx.globalAlpha = k * 0.5;
+    ctx.fillStyle = '#bfe9ff';
+    ctx.beginPath(); ctx.arc(b.x, b.y, 26 * k + 8, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawDarkness() {
+  const k = clamp(Math.min(S.eventT, 1), 0, 1);
+  ctx.save();
+  ctx.globalAlpha = 0.86 * k;
+  ctx.fillStyle = '#02060a';
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'destination-out';
+  for (const p of players) {
+    const g = ctx.createRadialGradient(p.x, p.y, 40, p.x, p.y, 215);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 215, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawTaunts() {
+  for (const p of players) {
+    if (p.tauntT <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha = clamp(p.tauntT * 1.6, 0, 1);
+    ctx.font = '800 13px Segoe UI, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(p.tauntMsg).width + 22;
+    const bx = p.x - w / 2, by = p.y - 112;
+    ctx.fillStyle = 'rgba(9,20,14,.92)';
+    ctx.strokeStyle = P_COLORS[p.side].main; ctx.lineWidth = 2;
+    rr(ctx, bx, by, w, 27, 13); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(9,20,14,.92)';
+    ctx.beginPath();
+    ctx.moveTo(p.x - 5, by + 26); ctx.lineTo(p.x, by + 35); ctx.lineTo(p.x + 5, by + 26);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(p.tauntMsg, p.x, by + 14);
+    ctx.restore();
+  }
+}
+
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.drawImage(bgCanvas, 0, 0, W, H);
@@ -922,6 +1747,22 @@ function render() {
     }
   }
   ctx.globalAlpha = 1;
+  // event visuals
+  if (S.screen === null) {
+    if (S.event === 'wind') drawWind();
+    drawBolts();
+  }
+  // darkness / freeze overlays
+  if (S.screen === null && S.event === 'darkness') {
+    drawDarkness();
+  } else if (S.freezeT > 0) {
+    ctx.globalAlpha = 0.14 * clamp(S.freezeT, 0, 1);
+    ctx.fillStyle = '#7fd4ff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+  }
+  // taunt bubbles
+  if (players.length && S.screen === null) drawTaunts();
   // floating text
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const f of floats) {
@@ -940,13 +1781,27 @@ function render() {
 const $ = id => document.getElementById(id);
 const hud = $('hud'), elS1 = $('s1'), elS2 = $('s2'), elK1 = $('k1'), elK2 = $('k2'),
       elB1 = $('b1'), elB2 = $('b2'), elTimer = $('hud-timer'), elMode = $('hud-mode'),
-      elTotal = $('hud-total'), btnMute = $('btn-mute');
+      elTotal = $('hud-total'), btnMute = $('btn-mute'),
+      elN1 = $('p1name'), elN2 = $('p2name'), elC1 = $('c1'), elC2 = $('c2'),
+      elNet = $('hud-net');
 
 function buffStr(p) {
   let s = '';
-  if (p.speedT > 0) s += '⚡' + Math.ceil(p.speedT) + '  ';
-  if (p.bigT > 0) s += '◎' + Math.ceil(p.bigT) + '  ';
-  if (p.dblT > 0) s += '×2 ' + Math.ceil(p.dblT);
+  if (p.speedT > 0)  s += '⚡' + Math.ceil(p.speedT) + '  ';
+  if (p.bigT > 0)    s += '◎' + Math.ceil(p.bigT) + '  ';
+  if (p.dblT > 0)    s += '×2 ' + Math.ceil(p.dblT) + '  ';
+  if (p.magnetT > 0) s += '🧲' + Math.ceil(p.magnetT);
+  if (S.freezeT > 0) s += '❄' + Math.ceil(S.freezeT);
+  return s;
+}
+function comboStr(p) {
+  let s = '';
+  if (p.comboT > 0 && p.combo >= 2) {
+    const mul = comboMul(p.combo);
+    s = '🔥 ' + p.combo + ' COMBO' + (mul > 1 ? ' ×' + mul : '');
+  } else if (p.bestCombo > 0) {
+    s = 'best ×' + p.bestCombo;
+  }
   return s;
 }
 function hudUpdate() {
@@ -957,31 +1812,65 @@ function hudUpdate() {
   elK2.textContent = players[1].kills;
   elB1.textContent = buffStr(players[0]);
   elB2.textContent = buffStr(players[1]);
+  elC1.textContent = comboStr(players[0]);
+  elC2.textContent = comboStr(players[1]);
   const t = Math.ceil(timeLeft);
   elTimer.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   elTimer.classList.toggle('low', t <= 10);
   elTotal.textContent = totalKills + ' mosquitoes hunted';
-  elMode.textContent = MODES[S.mode].label;
+  elMode.textContent = MODES[S.mode].label + ' · ' + DIFFS[S.diff].label;
+  if (NET.on) {
+    const dot = NET.conn === 'connected' ? '🟢' : NET.conn === 'reconnecting' || NET.conn === 'connecting' ? '🟡' : '🔴';
+    elNet.textContent = dot + ' ' + (NET.ping ? NET.ping + 'ms' : '—');
+    elNet.style.color = NET.ping > 250 ? '#ffd75e' : NET.lost ? '#ff8d8d' : '#8fd8ae';
+    if (NET.ping > 250) elNet.textContent += ' ⚠ HIGH LATENCY';
+  } else {
+    elNet.textContent = '';
+  }
 }
 
 /* ================= screens / flow ================= */
-const scrMenu = $('scr-menu'), scrHelp = $('scr-help'), scrPause = $('scr-pause'), scrOver = $('scr-over');
+const scrMenu = $('scr-menu'), scrHelp = $('scr-help'), scrPause = $('scr-pause'),
+      scrOver = $('scr-over'), scrLb = $('scr-lb'),
+      scrOnline = $('scr-online'), scrJoin = $('scr-join'), scrLobby = $('scr-lobby');
 function showScreen(name) {
   S.screen = name;
   scrMenu.classList.toggle('show', name === 'menu');
   scrHelp.classList.toggle('show', name === 'help');
   scrPause.classList.toggle('show', name === 'pause');
   scrOver.classList.toggle('show', name === 'over');
+  scrLb.classList.toggle('show', name === 'lb');
+  scrOnline.classList.toggle('show', name === 'online');
+  scrJoin.classList.toggle('show', name === 'join');
+  scrLobby.classList.toggle('show', name === 'lobby');
   hud.classList.toggle('show', name === null || name === 'pause');
 }
 
-function startGame(mode) {
+function readNames() {
+  const n1 = $('name1').value.trim().toUpperCase() || 'PLAYER 1';
+  const n2 = $('name2').value.trim().toUpperCase() || 'PLAYER 2';
+  return [n1, n2];
+}
+
+function startGame(mode, opts) {
+  opts = opts || {};
   S.mode = mode;
-  players = [makePlayer(0), makePlayer(1)];
-  mosq = []; pows = []; parts = []; floats = []; splats = [];
+  const [n1, n2] = opts.names || readNames();
+  const ct1 = opts.ctrls ? opts.ctrls[0] : 'wasd';
+  const ct2 = opts.ctrls ? opts.ctrls[1] : 'arrows';
+  players = [makePlayer(0, n1, ct1), makePlayer(1, n2, ct2)];
+  if (!opts.online) {
+    try { localStorage.setItem('mbb_names', JSON.stringify([n1, n2])); } catch (e) {}
+  }
+  mosq = []; pows = []; parts = []; floats = []; splats = []; bolts = [];
+  NET.gmosq.clear();
   elapsed = 0; timeLeft = MODES[mode].dur;
   spawnTimer = 0.4; powTimer = rnd(7, 12);
   totalKills = 0; shake = 0;
+  S.event = null; S.eventT = 0; S.freezeT = 0; S.windX = 0; S.windY = 0;
+  S.nextEvent = rnd(10, 18) * DIFFS[S.diff].evMul; S.bannerT = 0;
+  $('event-banner').classList.remove('show');
+  elN1.textContent = n1; elN2.textContent = n2;
   for (let i = 0; i < 6; i++) spawnMosquito();
   AudioSys.init();
   AudioSys.step = 0; AudioSys.nextNote = 0;
@@ -1002,22 +1891,84 @@ function togglePause() {
 function toMenu() {
   showScreen('menu');
   AudioSys.setBuzz(0, false);
-  mosq = []; parts = []; floats = []; splats = []; pows = [];
+  mosq = []; parts = []; floats = []; splats = []; pows = []; bolts = [];
+  S.event = null; S.eventT = 0; S.freezeT = 0; S.windX = 0; S.windY = 0; S.bannerT = 0;
+  $('event-banner').classList.remove('show');
   for (let i = 0; i < 8; i++) spawnMosquito();
   blurActive();
 }
 
-function endGame() {
+/* ================= leaderboard (localStorage) ================= */
+const LS_KEY = 'mbb_stats_v1';
+function defStats() {
+  return { games: 0, w1: 0, w2: 0, ties: 0, hiScore: 0, hiKills: 0, hiCombo: 0, hiBoss: 0, hiName: '—' };
+}
+function loadStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_KEY));
+    return s && typeof s === 'object' ? Object.assign(defStats(), s) : defStats();
+  } catch (e) { return defStats(); }
+}
+function saveStats(st) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(st)); } catch (e) {}
+}
+function recordStats() {
+  const st = loadStats();
+  const [a, b] = players;
+  st.games++;
+  if (a.score > b.score) st.w1++;
+  else if (b.score > a.score) st.w2++;
+  else st.ties++;
+  const top = a.score >= b.score ? a : b;
+  st.hiScore = Math.max(st.hiScore, top.score);
+  st.hiKills = Math.max(st.hiKills, a.kills, b.kills);
+  st.hiCombo = Math.max(st.hiCombo, a.bestCombo, b.bestCombo);
+  st.hiBoss = Math.max(st.hiBoss, a.bossKills, b.bossKills);
+  if (top.score >= st.hiScore) st.hiName = top.name;
+  saveStats(st);
+  return st;
+}
+function renderLeaderboard() {
+  const st = loadStats();
+  $('lb-hi-score').textContent = st.hiScore;
+  $('lb-hi-kills').textContent = st.hiKills;
+  $('lb-hi-combo').textContent = '×' + st.hiCombo;
+  $('lb-hi-boss').textContent = st.hiBoss;
+  $('lb-games').textContent = st.games;
+  $('lb-hi-name').textContent = st.hiName;
+  $('lb-hi-name').style.fontSize = st.hiName.length > 8 ? '18px' : '28px';
+  $('lb-w1').textContent = st.w1;
+  $('lb-w2').textContent = st.w2;
+  $('lb-ties').textContent = st.ties;
+  const [n1, n2] = readNames();
+  $('lb-w1k').textContent = n1 + ' WINS';
+  $('lb-w2k').textContent = n2 + ' WINS';
+}
+function openLeaderboard(from) {
+  S.lbFrom = from;
+  renderLeaderboard();
+  showScreen('lb');
+  blurActive();
+}
+
+function endGame(netData) {
   showScreen('over');
   AudioSys.setBuzz(0, false);
   const [a, b] = players;
+  let D;
+  if (netData) {
+    D = { nm: netData.nm, sc: netData.sc, kl: netData.kl, bc: netData.bc, bk: netData.bk };
+  } else {
+    D = { nm: [a.name, b.name], sc: [a.score, b.score], kl: [a.kills, b.kills], bc: [a.bestCombo, b.bestCombo], bk: [a.bossKills, b.bossKills] };
+    if (NET.on && NET.role === 'host') netSend({ t: 'end', nm: D.nm, sc: D.sc, kl: D.kl, bc: D.bc, bk: D.bk });
+  }
   const title = $('ow-title'), sub = $('ow-sub'), tro = $('ow-trophy');
-  if (a.score > b.score) {
-    title.textContent = 'PLAYER 1 WINS!';
+  if (D.sc[0] > D.sc[1]) {
+    title.textContent = D.nm[0] + ' WINS!';
     title.style.color = '#3ae2ff';
     tro.textContent = '🏆';
-  } else if (b.score > a.score) {
-    title.textContent = 'PLAYER 2 WINS!';
+  } else if (D.sc[1] > D.sc[0]) {
+    title.textContent = D.nm[1] + ' WINS!';
     title.style.color = '#ff9f43';
     tro.textContent = '🏆';
   } else {
@@ -1025,27 +1976,43 @@ function endGame() {
     title.style.color = '#8fd8ae';
     tro.textContent = '🤝';
   }
-  sub.textContent = MODES[S.mode].label + ' MODE · ' + totalKills + ' MOSQUITOES HUNTED';
-  $('ow-s1').textContent = a.score;
-  $('ow-s2').textContent = b.score;
-  $('ow-k1').textContent = a.kills;
-  $('ow-k2').textContent = b.kills;
+  sub.textContent = MODES[S.mode].label + ' · ' + DIFFS[S.diff].label + ' · ' + totalKills + ' MOSQUITOES HUNTED';
+  $('ow-n1').textContent = D.nm[0];
+  $('ow-n2').textContent = D.nm[1];
+  $('ow-s1').textContent = D.sc[0];
+  $('ow-s2').textContent = D.sc[1];
+  $('ow-k1').textContent = D.kl[0];
+  $('ow-k2').textContent = D.kl[1];
+  $('ow-c1').textContent = D.bc[0];
+  $('ow-c2').textContent = D.bc[1];
+  $('ow-b1').textContent = D.bk[0];
+  $('ow-b2').textContent = D.bk[1];
+  recordStats();
   AudioSys.fanfare();
   blurActive();
 }
 
 /* ================= input ================= */
 const held = new Set();
+function isSwingCode(p, code) {
+  return code === p.swingKey || (p.swingKey === 'Enter' && code === 'NumpadEnter');
+}
 window.addEventListener('keydown', e => {
   AudioSys.init();
   const code = e.code;
   if (!e.repeat) {
     if (S.screen === null) {
-      if (code === 'Space') trySwing(players[0]);
-      if (code === 'Enter' || code === 'NumpadEnter') trySwing(players[1]);
+      for (const p of players) {
+        if (NET.on && p.side !== NET.mySide) continue;
+        if (isSwingCode(p, code)) trySwing(p);
+      }
     }
     if (code === 'Escape' || code === 'KeyP') {
-      if (S.screen === null || S.screen === 'pause') togglePause();
+      if (S.screen === null || S.screen === 'pause') netPauseToggle();
+    }
+    if (NET.on && NET.role === 'guest' && S.screen === null && players[1] && isSwingCode(players[1], code)) {
+      const v = readLocalInput();
+      netSend({ t: 'in', mx: v.mx, my: v.my, sw: true });
     }
   }
   held.add(code);
@@ -1057,32 +2024,99 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => held.delete(e.code));
 window.addEventListener('blur', () => {
   held.clear();
-  if (S.screen === null) togglePause();
+  if (S.screen === null) netPauseToggle();
 });
+
+function readLocalInput() {
+  let mx = 0, my = 0;
+  const p = players[1];
+  if (p) {
+    if (held.has(p.keys.up)) my--;
+    if (held.has(p.keys.down)) my++;
+    if (held.has(p.keys.left)) mx--;
+    if (held.has(p.keys.right)) mx++;
+  }
+  return { mx: mx, my: my };
+}
 
 /* buttons */
 let selectedMode = 'classic';
-document.querySelectorAll('.mode-btn').forEach(btn => {
+document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     AudioSys.init();
     selectedMode = btn.dataset.mode;
-    document.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('sel', x === btn));
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(x => x.classList.toggle('sel', x === btn));
     blurActive();
   });
 });
-$('btn-play').addEventListener('click', () => { AudioSys.init(); startGame(selectedMode); });
+document.querySelectorAll('.mode-btn[data-diff]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    AudioSys.init();
+    S.diff = btn.dataset.diff;
+    document.querySelectorAll('.mode-btn[data-diff]').forEach(x => x.classList.toggle('sel', x === btn));
+    blurActive();
+  });
+});
+document.querySelectorAll('.mode-btn[data-net]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    AudioSys.init();
+    S.netMode = btn.dataset.net;
+    document.querySelectorAll('.mode-btn[data-net]').forEach(x => x.classList.toggle('sel', x === btn));
+    $('btn-play').innerHTML = S.netMode === 'online' ? '🌐 PLAY ONLINE' : '▶ PLAY';
+    blurActive();
+  });
+});
+$('btn-play').addEventListener('click', () => {
+  AudioSys.init();
+  if (S.netMode === 'online') openOnlineHub();
+  else startGame(selectedMode);
+});
 $('btn-help').addEventListener('click', () => { AudioSys.init(); showScreen('help'); blurActive(); });
 $('btn-back').addEventListener('click', () => { showScreen('menu'); blurActive(); });
-$('btn-resume').addEventListener('click', togglePause);
-$('btn-prestart').addEventListener('click', () => startGame(S.mode));
-$('btn-pmenu').addEventListener('click', toMenu);
-$('btn-again').addEventListener('click', () => startGame(S.mode));
-$('btn-omenu').addEventListener('click', toMenu);
-$('btn-pause').addEventListener('click', () => { if (S.screen === null) togglePause(); blurActive(); });
-$('btn-restart').addEventListener('click', () => startGame(S.mode));
+$('btn-resume').addEventListener('click', () => netPauseToggle());
+$('btn-prestart').addEventListener('click', () => netRestart());
+$('btn-pmenu').addEventListener('click', () => netQuitToLobby());
+$('btn-again').addEventListener('click', () => netRestart());
+$('btn-omenu').addEventListener('click', () => { if (NET.on) leaveRoom(); else toMenu(); });
+$('btn-pause').addEventListener('click', () => { if (S.screen === null) netPauseToggle(); blurActive(); });
+$('btn-restart').addEventListener('click', () => netRestart());
+$('btn-taunt1').addEventListener('click', () => {
+  if (!players[0]) { blurActive(); return; }
+  if (NET.on && NET.role === 'guest') netSend({ t: 'ta', side: 0 });
+  else {
+    doTaunt(players[0]);
+    if (NET.on && NET.role === 'host') NET.fxq.push(['ta', 0, players[0].tauntMsg]);
+  }
+  blurActive();
+});
+$('btn-taunt2').addEventListener('click', () => {
+  if (!players[1]) { blurActive(); return; }
+  if (NET.on && NET.role === 'guest') netSend({ t: 'ta', side: 1 });
+  else {
+    doTaunt(players[1]);
+    if (NET.on && NET.role === 'host') NET.fxq.push(['ta', 1, players[1].tauntMsg]);
+  }
+  blurActive();
+});
+
+/* leaderboard nav */
+$('btn-lb-menu').addEventListener('click', () => { AudioSys.init(); openLeaderboard('menu'); });
+$('btn-lb-over').addEventListener('click', () => { AudioSys.init(); openLeaderboard('over'); });
+$('btn-lb-back').addEventListener('click', () => {
+  if (S.lbFrom === 'over' && players.length) showScreen('over');
+  else toMenu();
+  blurActive();
+});
+$('btn-lb-reset').addEventListener('click', () => {
+  if (confirm('Reset ALL leaderboard statistics?')) {
+    saveStats(defStats());
+    renderLeaderboard();
+  }
+  blurActive();
+});
 
 /* sound toggles */
-const btnSfx = $('btn-sfx'), btnMusic = $('btn-music');
+const btnSfx = $('btn-sfx'), btnMusic = $('btn-music'), volMusic = $('vol-music');
 btnSfx.addEventListener('click', () => {
   AudioSys.init();
   AudioSys.sfxOn = !AudioSys.sfxOn;
@@ -1093,10 +2127,16 @@ btnSfx.addEventListener('click', () => {
 btnMusic.addEventListener('click', () => {
   AudioSys.init();
   AudioSys.musicOn = !AudioSys.musicOn;
-  AudioSys.music.gain.value = AudioSys.musicOn ? 0.42 : 0;
+  AudioSys.music.gain.value = AudioSys.musicOn ? AudioSys.musicVol : 0;
   btnMusic.classList.toggle('toggled-off', !AudioSys.musicOn);
   blurActive();
 });
+volMusic.addEventListener('input', () => {
+  AudioSys.init();
+  AudioSys.musicVol = volMusic.value / 100;
+  AudioSys.music.gain.value = AudioSys.musicOn ? AudioSys.musicVol : 0;
+});
+volMusic.addEventListener('change', blurActive);
 btnMute.addEventListener('click', () => {
   AudioSys.init();
   AudioSys.muted = !AudioSys.muted;
@@ -1105,7 +2145,827 @@ btnMute.addEventListener('click', () => {
   blurActive();
 });
 
+/* restore saved names */
+try {
+  const saved = JSON.parse(localStorage.getItem('mbb_names'));
+  if (Array.isArray(saved)) {
+    $('name1').value = saved[0] || '';
+    $('name2').value = saved[1] || '';
+  }
+} catch (e) {}
+
+/* ================================================================
+   ==================  ONLINE MULTIPLAYER MODULE  ==================
+   Architecture:
+   - Supabase Realtime channel per room:  mbb-<ROOMID>
+   - Broadcast  → gameplay messages (inputs, snapshots, lobby, sync)
+   - Presence   → who is online (lobby membership, connection dots)
+   - Host-authoritative sim: Player 1's browser simulates everything,
+     broadcasts state snapshots; Player 2 sends inputs and interpolates.
+   ================================================================ */
+
+/* ---------- hub / join / create ---------- */
+function openOnlineHub() {
+  $('online-warn').style.display = netConfigured() ? 'none' : '';
+  showScreen('online');
+  blurActive();
+}
+
+function createRoom() {
+  if (!netConfigured()) { $('online-warn').style.display = ''; return; }
+  AudioSys.init();
+  NET.role = 'host';
+  NET.roomId = genRoomId();
+  NET.myName = hostLobbyName();
+  NET.hostCtrl = 'wasd';
+  NET.mySide = 0;
+  NET.ready = false;
+  NET.peer = null;
+  NET.hostSeen = false; NET.hostRd = false; NET.hostInfo = null;
+  NET.presSeen = false;
+  saveNetSession();
+  showScreen('lobby');
+  renderLobby();
+  openChannel(NET.roomId, 'host');
+}
+
+let joinCtrl = 'arrows';
+
+function doJoin(roomId) {
+  if (!netConfigured()) { $('join-err').textContent = '⚠️ Supabase is not configured — add your keys in the CONFIG section of index.html.'; return; }
+  AudioSys.init();
+  NET.myName = ($('join-name').value.trim().toUpperCase() || 'PLAYER 2').slice(0, 12);
+  NET.myCtrl = joinCtrl;
+  NET.role = 'guest';
+  NET.roomId = roomId;
+  NET.mySide = 1;
+  NET.ready = false;
+  NET.peer = null;
+  NET.hostSeen = false; NET.hostRd = false; NET.hostInfo = null;
+  NET.presSeen = false;
+  NET.lastMsg = performance.now();
+  saveNetSession();
+  $('join-err').textContent = '';
+  $('btn-do-join').disabled = true;
+  $('btn-do-join').textContent = '⏳ CONNECTING…';
+  showScreen('join');
+  openChannel(roomId, 'guest');
+  clearTimeout(NET.joinTO);
+  NET.joinTO = setTimeout(() => {
+    if (NET.roomId === roomId && S.screen === 'join' && !NET.hostSeen) {
+      guestJoinError('Room not found — or the host is offline.');
+    }
+  }, 7000);
+}
+
+function guestJoinError(msg) {
+  $('join-err').textContent = '⚠️ ' + msg;
+  $('btn-do-join').disabled = false;
+  $('btn-do-join').textContent = '🚀 JOIN ROOM';
+}
+
+function guestOnJoinOk(m) {
+  clearTimeout(NET.joinTO); NET.joinTO = null;
+  NET.mySide = 1;
+  NET.hostSeen = true;
+  NET.hostInfo = {
+    nm: m.host && m.host.nm ? m.host.nm : 'PLAYER 1',
+    ct: m.host && CTRL[m.host.ct] ? m.host.ct : 'wasd'
+  };
+  $('btn-do-join').disabled = false;
+  $('btn-do-join').textContent = '🚀 JOIN ROOM';
+  if (!NET.on) { cleanUrl(); showScreen('lobby'); }
+  trackMe();
+  renderLobby();
+}
+
+function guestOnJoinFull() {
+  clearTimeout(NET.joinTO); NET.joinTO = null;
+  guestJoinError('Room is full — both player slots are taken.');
+}
+
+/* ---------- channel ---------- */
+function bindChannel(ch) {
+  ch.on('presence', { event: 'sync' }, onPresence);
+  ch.on('broadcast', { event: 'msg' }, ({ payload }) => { onNetMsg(payload); });
+  ch.subscribe(status => onChannelStatus(status));
+}
+
+function openChannel(roomId, role) {
+  NET.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  NET.channel = NET.client.channel('mbb-' + roomId, { config: { presence: { key: NET.sid } } });
+  bindChannel(NET.channel);
+  setConn('connecting');
+}
+
+function onChannelStatus(status) {
+  if (status === 'SUBSCRIBED') {
+    NET.sub = true;
+    NET.lastMsg = performance.now();
+    NET.reconnN = 0;
+    setConn('connected');
+    trackMe();
+    if (NET.role === 'guest') {
+      NET.helloT = 0;
+      netSend({ t: 'hello', sid: NET.sid, nm: NET.myName, ct: NET.myCtrl });
+    } else {
+      renderLobby();
+    }
+  } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+    NET.sub = false;
+    if (NET.roomId) {
+      setConn('reconnecting');
+      scheduleReconnect();
+    }
+  }
+}
+
+function scheduleReconnect() {
+  if (NET.reconnT) return;
+  const attempt = ++NET.reconnN;
+  if (attempt > 10) {
+    setConn('disconnected');
+    if (NET.role === 'guest' && !NET.lost) {
+      showNetOv('📡', 'DISCONNECTED', 'Lost contact with the host.', true);
+    }
+    return;
+  }
+  const delay = Math.min(1200 * attempt, 6000);
+  NET.reconnT = setTimeout(() => {
+    NET.reconnT = null;
+    if (!NET.roomId || !NET.client) return;
+    try { NET.client.removeChannel(NET.channel); } catch (e) {}
+    NET.channel = NET.client.channel('mbb-' + NET.roomId, { config: { presence: { key: NET.sid } } });
+    bindChannel(NET.channel);
+  }, delay);
+}
+
+/* ---------- presence ---------- */
+function trackMe() {
+  if (!NET.channel) return;
+  try {
+    NET.channel.track({
+      nm: NET.role === 'host' ? hostLobbyName() : NET.myName,
+      sd: NET.mySide,
+      ct: NET.role === 'host' ? NET.hostCtrl : NET.myCtrl,
+      rd: NET.ready,
+      role: NET.role
+    });
+  } catch (e) {}
+}
+
+function onPresence() {
+  NET.presSeen = true;
+  if (!NET.channel) return;
+  let pres;
+  try { pres = NET.channel.presenceState(); } catch (e) { return; }
+  let hostM = null, peerM = null, peerKey = null;
+  for (const k in pres) {
+    const arr = pres[k];
+    if (!arr || !arr.length) continue;
+    const m = arr[0];
+    if (k === NET.sid) continue;
+    if (m.role === 'host' || m.sd === 0) hostM = m;
+    else { peerM = m; peerKey = k; }
+  }
+  if (NET.role === 'host') {
+    if (peerM && NET.peer && NET.peer.sid === peerKey) {
+      NET.peer.nm = peerM.nm || NET.peer.nm;
+      NET.peer.ct = CTRL[peerM.ct] ? peerM.ct : NET.peer.ct;
+      NET.peer.rd = !!peerM.rd;
+      NET.peer.online = true;
+      NET.peer.lastSeen = Date.now();
+    } else if (NET.peer && !peerM) {
+      NET.peer.online = false;
+    }
+  } else {
+    if (hostM) {
+      NET.hostSeen = true;
+      NET.hostRd = !!hostM.rd;
+      NET.hostInfo = { nm: hostM.nm || 'PLAYER 1', ct: CTRL[hostM.ct] ? hostM.ct : 'wasd' };
+    } else if (NET.hostSeen && NET.roomId) {
+      hostLeft();
+    }
+  }
+  if (S.screen === 'lobby') renderLobby();
+}
+
+/* ---------- messages ---------- */
+function onNetMsg(m) {
+  if (!m || typeof m !== 'object') return;
+  NET.lastMsg = performance.now();
+  if (NET.peer) NET.peer.lastSeen = Date.now();
+  switch (m.t) {
+    case 'pg': netSend({ t: 'po', ts: m.ts }); break;
+    case 'po': NET.ping = Math.max(0, Date.now() - m.ts); if (S.screen === 'lobby') setConn(NET.conn); break;
+    case 'join':
+    case 'hello': if (NET.role === 'host') hostOnJoin(m); break;
+    case 'join-ok': if (NET.role === 'guest') guestOnJoinOk(m); break;
+    case 'join-full': if (NET.role === 'guest') guestOnJoinFull(); break;
+    case 'in':
+      if (NET.role === 'host') {
+        NET.remote.mx = m.mx || 0;
+        NET.remote.my = m.my || 0;
+        if (m.sw) NET.remote.sw = true;
+        NET.pausedByLoss = false;
+      }
+      break;
+    case 'st':
+      if (NET.role === 'guest') {
+        if (NET.lost) { NET.lost = false; hideNetOv(); }
+        applySnapshot(m);
+      }
+      break;
+    case 'ph': onPh(m.ph); break;
+    case 'start': if (NET.role === 'guest') startOnlineGame(m); break;
+    case 'rematch': if (NET.role === 'host') hostRestart(); break;
+    case 'end': if (NET.role === 'guest') endGame(m); break;
+    case 'ta':
+      if (NET.role === 'host' && players[m.side]) {
+        doTaunt(players[m.side]);
+        NET.fxq.push(['ta', m.side, players[m.side].tauntMsg]);
+      }
+      break;
+    case 'rd':
+      if (NET.role === 'host' && NET.peer) NET.peer.rd = !!m.rd;
+      else if (NET.role === 'guest') NET.hostRd = !!m.rd;
+      if (S.screen === 'lobby') renderLobby();
+      break;
+    case 'ct':
+      if (NET.role === 'host' && NET.peer) {
+        NET.peer.ct = CTRL[m.ct] ? m.ct : NET.peer.ct;
+        trackMe();
+        renderLobby();
+      }
+      break;
+    case 'bye': onBye(); break;
+  }
+}
+
+/* ---------- host: slot arbitration ---------- */
+function hostOnJoin(m) {
+  const now = Date.now();
+  const sid = m.sid || 'unknown';
+  if (NET.peer && NET.peer.sid === sid) {
+    NET.peer.online = true;
+    NET.peer.lastSeen = now;
+    if (m.nm) NET.peer.nm = String(m.nm).slice(0, 12);
+    if (CTRL[m.ct]) NET.peer.ct = m.ct;
+    netSend({ t: 'join-ok', host: { nm: hostLobbyName(), ct: NET.hostCtrl } });
+    trackMe();
+    renderLobby();
+    return;
+  }
+  const alive = NET.peer && NET.peer.online && (now - NET.peer.lastSeen < 45000);
+  if (alive) {
+    netSend({ t: 'join-full', nm: NET.peer.nm });
+    return;
+  }
+  NET.peer = {
+    sid: sid,
+    nm: (m.nm || 'PLAYER 2').slice(0, 12),
+    ct: CTRL[m.ct] ? m.ct : 'arrows',
+    rd: false, online: true, lastSeen: now
+  };
+  netSend({ t: 'join-ok', host: { nm: hostLobbyName(), ct: NET.hostCtrl } });
+  trackMe();
+  renderLobby();
+}
+
+/* ---------- phase / leave ---------- */
+function onPh(ph) {
+  if (ph === 'pause') {
+    if (S.screen === null) { showScreen('pause'); AudioSys.setBuzz(0, false); }
+    if (NET.role === 'host') netSend({ t: 'ph', ph: 'pause' });
+  } else if (ph === 'play') {
+    if (S.screen === 'pause') { showScreen(null); blurActive(); }
+    if (NET.role === 'host') netSend({ t: 'ph', ph: 'play' });
+  } else if (ph === 'lobby') {
+    if (S.screen === 'pause' || S.screen === null) { showScreen('lobby'); renderLobby(); }
+    if (NET.role === 'host') netSend({ t: 'ph', ph: 'lobby' });
+  }
+}
+
+function onBye() {
+  if (NET.role === 'host') {
+    if (NET.peer) NET.peer.online = false;
+    if (S.screen === 'lobby') renderLobby();
+  } else {
+    hostLeft();
+  }
+}
+
+function hostLeft() {
+  if (NET.role !== 'guest') return;
+  NET.peer = null;
+  showNetOv('🏠', 'HOST LEFT', 'The room is gone — the match has ended.', true);
+}
+
+function leaveRoom() {
+  if (NET.channel && NET.sub) {
+    try { NET.channel.send({ type: 'broadcast', event: 'msg', payload: { t: 'bye' } }); } catch (e) {}
+  }
+  clearTimeout(NET.joinTO); NET.joinTO = null;
+  clearTimeout(NET.reconnT); NET.reconnT = null;
+  const ch = NET.channel, cl = NET.client;
+  NET.on = false; NET.role = null; NET.roomId = null;
+  NET.channel = null; NET.client = null; NET.sub = false;
+  if (cl && ch) { try { cl.removeChannel(ch); } catch (e) {} }
+  NET.conn = 'offline'; NET.peer = null; NET.mySide = 0;
+  NET.ready = false; NET.hostSeen = false; NET.hostRd = false; NET.hostInfo = null;
+  NET.presSeen = false; NET.lost = false; NET.pausedByLoss = false;
+  NET.remote.mx = 0; NET.remote.my = 0; NET.remote.sw = false;
+  NET.gmosq.clear(); NET.fxq.length = 0; NET.ping = 0;
+  players = []; mosq = []; parts = []; floats = []; splats = []; pows = []; bolts = [];
+  S.event = null; S.eventT = 0; S.freezeT = 0; S.windX = 0; S.windY = 0; S.bannerT = 0;
+  $('event-banner').classList.remove('show');
+  hideNetOv();
+  clearNetSession();
+  cleanUrl();
+  AudioSys.setBuzz(0, false);
+  showScreen('menu');
+  for (let i = 0; i < 8; i++) spawnMosquito();
+  blurActive();
+}
+
+/* ---------- game start / restart ---------- */
+function startOnlineGame(cfg) {
+  NET.on = true;
+  NET.mySide = NET.role === 'host' ? 0 : 1;
+  NET.lastCfg = cfg;
+  NET.lost = false; NET.pausedByLoss = false;
+  NET.remote.mx = 0; NET.remote.my = 0; NET.remote.sw = false;
+  NET.gmosq.clear();
+  hideNetOv();
+  startGame(cfg.mode, { names: cfg.nm, ctrls: cfg.ct, online: true });
+}
+
+function playerCtrlId(p) {
+  for (const k in CTRL) {
+    const c = CTRL[k];
+    if (c.up === p.keys.up && c.swing === p.swingKey) return k;
+  }
+  return p.side === 0 ? 'wasd' : 'arrows';
+}
+
+function hostRestart() {
+  if (!players.length) return;
+  const cfg = {
+    mode: S.mode, diff: S.diff,
+    nm: [players[0].name, players[1].name],
+    ct: [playerCtrlId(players[0]), playerCtrlId(players[1])]
+  };
+  NET.lastCfg = cfg;
+  startOnlineGame(cfg);
+  netSend({ t: 'start', mode: cfg.mode, diff: cfg.diff, nm: cfg.nm, ct: cfg.ct });
+}
+
+function netRestart() {
+  if (!NET.on) { startGame(S.mode); return; }
+  if (NET.role === 'host') hostRestart();
+  else netSend({ t: 'rematch' });
+}
+
+function netQuitToLobby() {
+  if (!NET.on) { toMenu(); return; }
+  if (NET.role === 'host') { showScreen('lobby'); renderLobby(); netSend({ t: 'ph', ph: 'lobby' }); }
+  else netSend({ t: 'ph', ph: 'lobby' });
+}
+
+function netPauseToggle() {
+  if (!NET.on) { togglePause(); return; }
+  if (S.screen === null) {
+    if (NET.role === 'host') { showScreen('pause'); AudioSys.setBuzz(0, false); netSend({ t: 'ph', ph: 'pause' }); }
+    else netSend({ t: 'ph', ph: 'pause' });
+  } else if (S.screen === 'pause') {
+    if (NET.role === 'host') { showScreen(null); blurActive(); netSend({ t: 'ph', ph: 'play' }); }
+    else netSend({ t: 'ph', ph: 'play' });
+  }
+}
+
+/* ---------- snapshots (host → guest) ---------- */
+const r2 = v => Math.round(v * 100) / 100;
+
+function buildSnapshot() {
+  return {
+    t: 'st',
+    ph: S.screen === 'pause' ? 'pause' : 'play',
+    tl: r2(timeLeft),
+    tk: totalKills,
+    ev: S.event, evT: r2(S.eventT), fz: r2(S.freezeT),
+    wx: Math.round(S.windX), wy: Math.round(S.windY),
+    p: players.map(p => [
+      Math.round(p.x), Math.round(p.y),
+      r2(p.swingT), r2(p.cool), r2(p.speedT), r2(p.bigT), r2(p.dblT), r2(p.magnetT),
+      p.combo, r2(p.comboT), p.score, p.kills, p.bestCombo, p.bossKills
+    ]),
+    m: mosq.map(mo => [mo.id, Math.round(mo.x), Math.round(mo.y), Math.round(mo.angle * 100), MT_IX[mo.type], mo.hp, Math.round(mo.spawnT * 100)]),
+    pw: pows.map(pw => [Math.round(pw.x), Math.round(pw.y), POW_IX[pw.type.id], Math.round(pw.life * 10), Math.round(pw.t * 10)]),
+    fx: NET.fxq.splice(0)
+  };
+}
+
+function applySnapshot(s) {
+  timeLeft = s.tl; totalKills = s.tk;
+  S.event = s.ev; S.eventT = s.evT; S.freezeT = s.fz;
+  S.windX = s.wx; S.windY = s.wy;
+  for (let i = 0; i < 2; i++) {
+    const d = s.p[i], p = players[i];
+    if (!d || !p) continue;
+    p.tx = d[0]; p.ty = d[1];
+    p.swingT = d[2]; p.cool = d[3];
+    p.speedT = d[4]; p.bigT = d[5]; p.dblT = d[6]; p.magnetT = d[7];
+    p.combo = d[8]; p.comboT = d[9];
+    p.score = d[10]; p.kills = d[11]; p.bestCombo = d[12]; p.bossKills = d[13];
+  }
+  applyMosq(s.m);
+  pows = s.pw.map(a => ({ x: a[0], y: a[1], type: POW_TYPES[a[2]], life: a[3] / 10, t: a[4] / 10 }));
+  if (s.fx) { for (const f of s.fx) replayFx(f); }
+  if (s.ph === 'pause' && S.screen === null) { showScreen('pause'); AudioSys.setBuzz(0, false); }
+}
+
+function applyMosq(arr) {
+  const next = [];
+  const seen = new Set();
+  for (const a of arr) {
+    const id = a[0]; seen.add(id);
+    let mo = NET.gmosq.get(id);
+    if (!mo) {
+      const type = MT_IDS[a[4]] || 'normal';
+      mo = {
+        id: id, x: a[1], y: a[2], tx: a[1], ty: a[2],
+        angle: a[3] / 100, ta: a[3] / 100,
+        type: type, r: MT[type].r, pts: MT[type].pts,
+        hp: a[5], spawnT: a[6] / 100,
+        t: rnd(10), wf: rnd(6, 11), ph: rnd(TAU), wa: 0, mul: 1, target: 0, hurtT: 0
+      };
+      NET.gmosq.set(id, mo);
+    }
+    mo.tx = a[1]; mo.ty = a[2]; mo.ta = a[3] / 100;
+    mo.hp = a[5]; mo.spawnT = a[6] / 100;
+    next.push(mo);
+  }
+  for (const id of Array.from(NET.gmosq.keys())) {
+    if (!seen.has(id)) NET.gmosq.delete(id);
+  }
+  mosq = next;
+}
+
+/* ---------- fx replay (guest) ---------- */
+function replayFx(f) {
+  switch (f[0]) {
+    case 'k': {
+      const type = MT_IDS[f[3]] || 'normal';
+      const pts = f[4], side = f[5], combo = f[6];
+      const col = P_COLORS[side] ? P_COLORS[side].main : '#ffffff';
+      splats.push({ x: f[1], y: f[2], r: MT[type].r, rot: rnd(TAU), life: 1.8, max: 1.8, gold: type === 'golden' || type === 'boss' });
+      sparks(f[1], f[2], (pts >= 10 || type === 'boss') ? 22 : 11, type === 'golden' ? '#ffd75e' : type === 'boss' ? '#ff5d5d' : col);
+      addFloat(f[1], f[2] - 16, '+' + pts, col, pts >= 10 ? 24 : 15);
+      if (type === 'golden') addFloat(f[1], f[2] - 40, 'GOLDEN! 🌟', '#ffd75e', 14);
+      if (type === 'boss') addFloat(f[1], f[2] - 48, 'BOSS DOWN!', '#ff5d5d', 21);
+      if (combo === 3 || combo === 5 || combo === 8) {
+        addFloat(W / 2, H * 0.3, '🔥 COMBO ×' + comboMul(combo) + '!', '#ff9f43', 30);
+        AudioSys.comboS(comboMul(combo));
+      }
+      shake = Math.min(16, shake + (pts >= 10 ? 8 : 3) + (type === 'boss' ? 10 : 0));
+      AudioSys.zap(pts >= 10 || type === 'big' || type === 'boss', typePitch(type));
+      AudioSys.score();
+      break;
+    }
+    case 'sb':
+      addFloat(W / 2, H * 0.38, f[1], P_COLORS[f[2]] ? P_COLORS[f[2]].main : '#ffffff', 25);
+      AudioSys.stingS();
+      break;
+    case 'bh':
+      sparks(f[1], f[2], 8, '#ff5d5d');
+      addFloat(f[1], f[2] - 34, f[3] + ' HP', '#ff5d5d', 13);
+      shake = Math.min(16, shake + 4);
+      AudioSys.bossHit();
+      break;
+    case 'pu': {
+      const t = POW_TYPES[f[3]];
+      if (t) {
+        addFloat(f[1], f[2] - 20, t.label, t.color, 16);
+        sparks(f[1], f[2], 12, t.color);
+        if (t.id !== 'shock') AudioSys.power();
+      }
+      break;
+    }
+    case 'sh':
+      parts.push({ ring: true, x: f[1], y: f[2], r: 20, max: 260, life: 0.45, maxLife: 0.45, color: '#6fd8ff' });
+      parts.push({ ring: true, x: f[1], y: f[2], r: 10, max: 170, life: 0.35, maxLife: 0.35, color: '#ffffff' });
+      sparks(f[1], f[2], 18, '#6fd8ff');
+      shake = Math.min(18, shake + 12);
+      AudioSys.shock(1);
+      break;
+    case 'bo':
+      bolts.push({ x: f[1], y: f[2], life: 0.22, max: 0.22, seed: f[3] });
+      shake = Math.min(16, shake + 3);
+      AudioSys.shock(0.5);
+      break;
+    case 'bn':
+      showBanner(f[1], f[2], f[3]);
+      AudioSys.eventS();
+      break;
+    case 'ta': {
+      const p = players[f[1]];
+      if (p) { p.tauntT = 1.9; p.tauntMsg = f[2] || ''; AudioSys.tauntS(); }
+      break;
+    }
+    case 'sw':
+      AudioSys.swing();
+      break;
+  }
+}
+
+/* ---------- guest per-frame ---------- */
+function netUpdate(dt) {
+  gtime += dt;
+  const k = 1 - Math.exp(-14 * dt);
+  for (const p of players) {
+    p.x += (p.tx - p.x) * k;
+    p.y += (p.ty - p.y) * k;
+  }
+  for (const mo of mosq) {
+    mo.t += dt;
+    mo.x += (mo.tx - mo.x) * k;
+    mo.y += (mo.ty - mo.y) * k;
+    mo.angle = lerpAngle(mo.angle, mo.ta, k);
+    if (mo.hurtT > 0) mo.hurtT -= dt;
+    if (mo.spawnT > 0) mo.spawnT -= dt;
+  }
+  for (const pw of pows) pw.t += dt;
+  updateEffects(dt);
+  if (S.bannerT > 0) {
+    S.bannerT -= dt;
+    if (S.bannerT <= 0) $('event-banner').classList.remove('show');
+  }
+  AudioSys.setBuzz(mosq.length, true);
+  AudioSys.musicTick();
+}
+
+/* ---------- net tick: ping, snapshots during pause, watchdogs ---------- */
+function netTick(dt) {
+  if (!NET.channel || !NET.sub) return;
+  if (NET.on && NET.role === 'host' && S.screen === 'pause') {
+    NET.snapT += dt;
+    if (NET.snapT >= 0.25) { NET.snapT = 0; netSend(buildSnapshot()); }
+  }
+  NET.pgT += dt;
+  if (NET.pgT >= 3) { NET.pgT = 0; netSend({ t: 'pg', ts: Date.now() }); }
+  if (NET.role === 'guest' && NET.roomId && !NET.hostSeen && S.screen === 'join') {
+    NET.helloT += dt;
+    if (NET.helloT >= 1.5) { NET.helloT = 0; netSend({ t: 'hello', sid: NET.sid, nm: NET.myName, ct: NET.myCtrl }); }
+  }
+  const age = performance.now() - NET.lastMsg;
+  if (NET.role === 'guest') {
+    if (S.screen === null && age > 5000 && !NET.lost) {
+      NET.lost = true;
+      NET.lostEsc = false;
+      showNetOv('📡', 'CONNECTION LOST', 'Reconnecting to the host — game frozen…', false);
+    } else if (NET.lost && age <= 5000) {
+      NET.lost = false;
+      hideNetOv();
+    } else if (NET.lost && age > 15000 && !NET.lostEsc) {
+      NET.lostEsc = true;
+      showNetOv('📡', 'CONNECTION LOST', 'Still no response from the host.', true);
+    }
+  }
+  if (NET.on && NET.role === 'host' && NET.peer && NET.peer.online && S.screen === null &&
+      Date.now() - NET.peer.lastSeen > 12000 && !NET.pausedByLoss) {
+    NET.pausedByLoss = true;
+    showScreen('pause');
+    AudioSys.setBuzz(0, false);
+    netSend({ t: 'ph', ph: 'pause' });
+  }
+}
+
+/* ---------- lobby UI ---------- */
+function ctrlPickerHtml(side) {
+  const cur = side === '0' ? NET.hostCtrl
+            : side === '1' ? (NET.role === 'guest' ? NET.myCtrl : (NET.peer ? NET.peer.ct : 'arrows'))
+            : joinCtrl;
+  let h = '';
+  for (const k in CTRL) {
+    h += '<button class="ctrl-opt' + (k === cur ? ' sel' : '') + '" data-side="' + side + '" data-ctrl="' + k + '">' + CTRL[k].label + '</button>';
+  }
+  return h;
+}
+function renderJoinPick() { $('join-pick').innerHTML = ctrlPickerHtml('join'); }
+
+function renderLobby() {
+  $('lobby-roomid').textContent = NET.roomId || '········';
+  $('lobby-link').textContent = NET.roomId ? inviteLink() : '—';
+  const isHost = NET.role === 'host';
+  const n1 = isHost ? hostLobbyName() : (NET.hostInfo ? NET.hostInfo.nm : 'PLAYER 1');
+  const c1 = isHost ? NET.hostCtrl : (NET.hostInfo ? NET.hostInfo.ct : 'wasd');
+  const n2 = isHost ? (NET.peer ? NET.peer.nm : '—') : NET.myName;
+  const c2 = isHost ? (NET.peer ? NET.peer.ct : '—') : NET.myCtrl;
+  const p2on = isHost ? !!(NET.peer && NET.peer.online) : NET.hostSeen;
+  $('lp1-name').textContent = n1;
+  $('lp1-ctrl').textContent = '🎮 ' + (CTRL[c1] ? CTRL[c1].label : c1);
+  $('lp1-dot').className = 'lp-dot ' + (NET.sub ? 'on' : 'off');
+  const r1 = $('lp1-rd');
+  r1.textContent = NET.ready ? '✔ READY' : 'NOT READY';
+  r1.classList.toggle('yes', NET.ready);
+  $('lp1-pick').innerHTML = isHost ? ctrlPickerHtml('0') : '';
+  $('lp2-name').textContent = n2;
+  $('lp2-ctrl').textContent = p2on && CTRL[c2] ? '🎮 ' + CTRL[c2].label : '—';
+  $('lp2-dot').className = 'lp-dot ' + (p2on ? 'on' : 'off');
+  const r2e = $('lp2-rd');
+  const rd2 = isHost ? !!(NET.peer && NET.peer.online && NET.peer.rd) : NET.ready;
+  if (!p2on) { r2e.textContent = 'WAITING…'; r2e.classList.remove('yes'); }
+  else { r2e.textContent = rd2 ? '✔ READY' : 'NOT READY'; r2e.classList.toggle('yes', rd2); }
+  const startBtn = $('btn-start');
+  startBtn.style.display = isHost ? '' : 'none';
+  if (isHost) {
+    const can = p2on && NET.peer.rd && NET.ready;
+    startBtn.disabled = !can;
+    startBtn.style.opacity = can ? '' : '.45';
+    startBtn.textContent = can ? '▶ START GAME' : (p2on ? '▶ START (NEED READY)' : '▶ START (WAITING FOR P2)');
+  }
+  $('btn-ready').textContent = NET.ready ? '🤚 UNREADY' : '✋ READY';
+  if (S.screen === 'lobby') setConn(NET.conn);
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target && e.target.closest ? e.target.closest('.ctrl-opt') : null;
+  if (!btn) return;
+  AudioSys.init();
+  const side = btn.dataset.side, k = btn.dataset.ctrl;
+  if (side === 'join') {
+    joinCtrl = k;
+    renderJoinPick();
+  } else if (side === '0') {
+    NET.hostCtrl = k;
+    trackMe(); saveNetSession(); renderLobby();
+  } else if (side === '1') {
+    if (NET.role === 'guest') { NET.myCtrl = k; trackMe(); saveNetSession(); }
+    else if (NET.peer) { NET.peer.ct = k; netSend({ t: 'ct', ct: k }); }
+    renderLobby();
+  }
+  blurActive();
+});
+
+/* ---------- lobby / hub / join wiring ---------- */
+$('btn-ready').addEventListener('click', () => {
+  AudioSys.init();
+  NET.ready = !NET.ready;
+  netSend({ t: 'rd', rd: NET.ready });
+  trackMe();
+  renderLobby();
+  blurActive();
+});
+$('btn-start').addEventListener('click', () => {
+  AudioSys.init();
+  if (NET.role !== 'host') return;
+  const p2on = NET.peer && NET.peer.online;
+  if (!p2on || !NET.peer.rd || !NET.ready) return;
+  const cfg = {
+    mode: selectedMode, diff: S.diff,
+    nm: [hostLobbyName(), NET.peer.nm],
+    ct: [NET.hostCtrl, NET.peer.ct]
+  };
+  startOnlineGame(cfg);
+  netSend({ t: 'start', mode: cfg.mode, diff: cfg.diff, nm: cfg.nm, ct: cfg.ct });
+});
+$('btn-leave-room').addEventListener('click', () => { AudioSys.init(); leaveRoom(); blurActive(); });
+$('btn-copy-link').addEventListener('click', () => {
+  AudioSys.init();
+  const link = inviteLink();
+  const done = () => {
+    $('btn-copy-link').textContent = '✅ Copied!';
+    setTimeout(() => { $('btn-copy-link').textContent = '📋 Copy Link'; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(done, () => fallbackCopy(link, done));
+  } else fallbackCopy(link, done);
+  blurActive();
+});
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+$('btn-share-link').addEventListener('click', () => {
+  AudioSys.init();
+  if (navigator.share) {
+    navigator.share({
+      title: 'Mosquito Bat Battle 🦟',
+      text: 'Join my mosquito hunt! Room ' + NET.roomId,
+      url: inviteLink()
+    }).catch(() => {});
+  } else {
+    $('btn-copy-link').click();
+  }
+  blurActive();
+});
+$('btn-create-room').addEventListener('click', () => { AudioSys.init(); createRoom(); blurActive(); });
+$('btn-hub-join').addEventListener('click', () => {
+  AudioSys.init();
+  const id = $('hub-roomid').value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{4,10}$/.test(id)) { $('hub-roomid').focus(); return; }
+  $('join-roomid').textContent = id;
+  renderJoinPick();
+  showScreen('join');
+  blurActive();
+});
+$('btn-online-back').addEventListener('click', () => { showScreen('menu'); blurActive(); });
+$('btn-do-join').addEventListener('click', () => {
+  AudioSys.init();
+  doJoin($('join-roomid').textContent.trim().toUpperCase());
+  blurActive();
+});
+$('btn-join-back').addEventListener('click', () => {
+  AudioSys.init();
+  clearTimeout(NET.joinTO); NET.joinTO = null;
+  const ch = NET.channel, cl = NET.client;
+  NET.channel = null; NET.client = null; NET.sub = false;
+  NET.roomId = null; NET.role = null; NET.hostSeen = false;
+  if (cl && ch) { try { cl.removeChannel(ch); } catch (e) {} }
+  clearNetSession();
+  cleanUrl();
+  showScreen(S.netMode === 'online' ? 'online' : 'menu');
+  blurActive();
+});
+$('net-ov-btn').addEventListener('click', () => { leaveRoom(); blurActive(); });
+
+/* ---------- boot: ?room= link + session resume ---------- */
+function bootNet() {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('mbb_net')); } catch (e) {}
+  const params = new URLSearchParams(location.search);
+  const urlRoom = (params.get('room') || '').trim().toUpperCase();
+  if (urlRoom && /^[A-Z0-9]{4,10}$/.test(urlRoom)) {
+    $('join-roomid').textContent = urlRoom;
+    if (saved && saved.room === urlRoom && saved.sid) {
+      NET.sid = saved.sid;
+      NET.myName = saved.nm || '';
+      NET.myCtrl = CTRL[saved.ct] ? saved.ct : 'arrows';
+      joinCtrl = NET.myCtrl;
+      $('join-name').value = NET.myName;
+      renderJoinPick();
+      showScreen('join');
+      resumeSession(saved);
+    } else {
+      renderJoinPick();
+      showScreen('join');
+    }
+  } else if (saved && saved.room && saved.sid) {
+    NET.sid = saved.sid;
+    resumeSession(saved);
+  }
+}
+
+function resumeSession(saved) {
+  if (!netConfigured()) return;
+  if (saved.role === 'host') {
+    NET.role = 'host';
+    NET.roomId = saved.room;
+    NET.myName = saved.nm;
+    NET.hostCtrl = CTRL[saved.ct] ? saved.ct : 'wasd';
+    NET.mySide = 0;
+    NET.ready = false;
+    NET.hostSeen = false; NET.presSeen = false;
+    showScreen('lobby');
+    renderLobby();
+    openChannel(saved.room, 'host');
+  } else {
+    NET.role = 'guest';
+    NET.roomId = saved.room;
+    NET.myName = saved.nm;
+    NET.myCtrl = CTRL[saved.ct] ? saved.ct : 'arrows';
+    joinCtrl = NET.myCtrl;
+    NET.mySide = 1;
+    NET.ready = false;
+    NET.hostSeen = false; NET.presSeen = false;
+    $('join-roomid').textContent = saved.room;
+    $('join-name').value = saved.nm;
+    renderJoinPick();
+    showScreen('join');
+    $('btn-do-join').textContent = '⏳ RECONNECTING…';
+    openChannel(saved.room, 'guest');
+    clearTimeout(NET.joinTO);
+    NET.joinTO = setTimeout(() => {
+      if (S.screen === 'join' && !NET.hostSeen) guestJoinError('Room not found — or the host is offline.');
+    }, 7000);
+  }
+}
+
 /* ================= main loop ================= */
+window.__mbb = {
+  get S() { return S; }, get players() { return players; },
+  get mosq() { return mosq; }, get pows() { return pows; },
+  get timeLeft() { return timeLeft; }, set timeLeft(v) { timeLeft = v; },
+  POW_TYPES, spawnMosquito, spawnSwarm, startEvent, doTaunt, NET
+};
+
 window.addEventListener('resize', resize);
 resize();
 for (let i = 0; i < 8; i++) spawnMosquito();
@@ -1116,14 +2976,31 @@ function frame(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
   if (S.screen === null) {
-    update(dt);
-    hudUpdate();
-  } else if (S.screen === 'menu' || S.screen === 'help') {
+    if (NET.on && NET.role === 'guest') {
+      netUpdate(dt);
+      hudUpdate();
+      NET.inT += dt;
+      if (NET.inT >= 0.05) {
+        NET.inT = 0;
+        const v = readLocalInput();
+        netSend({ t: 'in', mx: v.mx, my: v.my, sw: false });
+      }
+    } else {
+      update(dt);
+      hudUpdate();
+      if (NET.on && NET.role === 'host') {
+        NET.snapT += dt;
+        if (NET.snapT >= 0.066) { NET.snapT = 0; netSend(buildSnapshot()); }
+      }
+    }
+  } else if (S.screen === 'menu' || S.screen === 'help' || S.screen === 'online' || S.screen === 'lobby' || S.screen === 'join') {
     ambient(dt);
   }
+  netTick(dt);
   render();
 }
 requestAnimationFrame(frame);
+bootNet();
 
 })();
 </script>
